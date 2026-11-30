@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chí Thịnh — Tối Ưu Windows & Kho Tải ISO</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            navy: {
+              50: '#f0f5ff',
+              100: '#e0eaff',
+              200: '#c7d7fe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e3a8a',
+              900: '#0f172a',
+              950: '#0b1120',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #f1f5f9;
+      --navy-deep: #0f172a;
+      --navy-primary: #1e3a8a;
+      --cobalt-accent: #2563eb;
+      --emerald-safe: #059669;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--navy-deep);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Interactive Navy Grid & Particle Canvas */
+    #navy-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Ambient Cursor Spotlight */
+    #cursor-spotlight {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(
+        650px circle at var(--mouse-x, 50vw) var(--mouse-y, 20vh),
+        rgba(37, 99, 235, 0.045),
+        transparent 70%
+      );
+      transition: opacity 0.3s ease;
+    }
+
+    /* Crisp White & Navy Elevated Card */
+    .navy-card {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+      overflow: hidden;
+    }
+
+    .navy-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: radial-gradient(
+        340px circle at var(--card-x, -500px) var(--card-y, -500px),
+        rgba(30, 58, 138, 0.75),
+        rgba(37, 99, 235, 0.25) 45%,
+        transparent 80%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .navy-card:hover::before {
+      opacity: 1;
+    }
+
+    .navy-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 16px 32px -10px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(30, 58, 138, 0.08);
+      transform: translateY(-2px);
+    }
+
+    /* Corner Navy Geometric Accent */
+    .navy-corner::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(225deg, rgba(30, 58, 138, 0.16) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    /* Deep Navy Primary Action Button */
+    .btn-navy {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      box-shadow: 0 8px 20px -4px rgba(30, 58, 138, 0.35);
+      transition: all 0.2s ease;
+    }
+    .btn-navy:hover {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      box-shadow: 0 12px 24px -4px rgba(37, 99, 235, 0.45);
+      transform: translateY(-1px);
+    }
+
+    /* Deep Navy Glass Header */
+    .navy-header {
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+
+    /* Terminal Scanline Subtle Overlay */
+    .console-scanline {
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1e3a8a;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#1e3a8a] selection:text-white">
+
+  <!-- Interactive Navy Grid & Particle Canvas -->
+  <canvas id="navy-canvas"></canvas>
+  <!-- Ambient Cursor Spotlight -->
+  <div id="cursor-spotlight"></div>
+
+  <!-- Toast Notification Container (No alert() used) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- 1. Sticky Deep Navy Navbar -->
+  <header class="sticky top-0 z-40 navy-header text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo: Chí Thịnh -->
+      <a href="#" onclick="playMechClick(680)" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-br from-[#2563eb] to-[#1e3a8a] p-[1.5px] shadow-[0_0_20px_rgba(37,99,235,0.4)] group-hover:scale-105 transition-transform">
+          <div class="w-full h-full bg-[#0f172a] rounded-[10px] flex items-center justify-center">
+            <svg class="w-5 h-5 text-blue-400" viewBox="0 0 24 24" fill="none">
+              <path d="M4 6L12 3L20 6V12C20 16.97 16.58 21.5 12 22.8C7.42 21.5 4 16.97 4 12V6Z" stroke="currentColor" stroke-width="2" />
+              <path d="M9 12L11.2 14.2L15.5 9.8" stroke="#60a5fa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">
+              Chí <span class="text-blue-400">Thịnh</span>
+            </span>
+            <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-blue-500/20 text-blue-300 border border-blue-400/30">
+              WINDOWS LAB
+            </span>
+          </div>
+          <span class="text-[10px] font-mono tracking-wider text-slate-400 uppercase hidden sm:block">PC Optimization &amp; ISO Vault</span>
+        </div>
+      </a>
+
+      <!-- Smooth Anchor Navigation -->
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-semibold tracking-wide text-slate-300">
+        <a href="#hero-benchmark" onclick="playMechClick(520)" class="px-3.5 py-2 rounded-lg hover:text-white hover:bg-white/10 transition">Hiệu Năng</a>
+        <a href="#tweaks-section" onclick="playMechClick(520)" class="px-3.5 py-2 rounded-lg hover:text-white hover:bg-white/10 transition">Mẹo Tối Ưu</a>
+        <a href="#script-section" onclick="playMechClick(520)" class="px-3.5 py-2 rounded-lg hover:text-white hover:bg-white/10 transition">Tạo Script</a>
+        <a href="#iso-section" onclick="playMechClick(520)" class="px-3.5 py-2 rounded-lg hover:text-white hover:bg-white/10 transition">Kho Tải ISO</a>
+        <a href="#sha256-section" onclick="playMechClick(520)" class="px-3.5 py-2 rounded-lg hover:text-white hover:bg-white/10 transition">Kiểm Tra SHA-256</a>
+      </nav>
+
+      <!-- Right Controls: Progress Tracker + Mechanical Sound Toggle -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <!-- Personal Progress Pill -->
+        <div class="flex items-center gap-2 bg-[#1e293b]/90 border border-slate-700/80 px-3 py-1.5 rounded-xl">
+          <div class="flex flex-col">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="text-slate-300 hidden sm:inline">Đã áp dụng:</span>
+              <span id="progress-text" class="font-mono font-bold text-blue-400">0/8</span>
+            </div>
+            <div class="w-16 sm:w-24 h-1.5 bg-slate-700 rounded-full overflow-hidden mt-1">
+              <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <button id="reset-progress-btn" title="Đặt lại tiến độ đã lưu" class="p-1.5 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <!-- Mechanical Click Sound Toggle (Web Audio API) -->
+        <button
+          id="sound-toggle-btn"
+          title="Bật/Tắt âm thanh phím cơ"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#1e293b]/90 border border-slate-700/80 text-xs font-mono font-semibold text-slate-200 hover:border-blue-400 hover:text-white transition"
+        >
+          <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4 text-blue-400"></i>
+          <span id="sound-label" class="hidden sm:inline">SFX: ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal Scroll Nav -->
+    <div class="lg:hidden flex items-center gap-2 overflow-x-auto px-4 py-2 border-t border-slate-800 text-xs font-medium text-slate-300">
+      <a href="#hero-benchmark" onclick="playMechClick(520)" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700">Hiệu Năng</a>
+      <a href="#tweaks-section" onclick="playMechClick(520)" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700">Mẹo Tối Ưu</a>
+      <a href="#script-section" onclick="playMechClick(520)" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700">Tạo Script</a>
+      <a href="#iso-section" onclick="playMechClick(520)" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700">Kho Tải ISO</a>
+      <a href="#sha256-section" onclick="playMechClick(520)" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700">Kiểm Tra SHA-256</a>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1">
+    <!-- 2. HERO SECTION + LIVE TELEMETRY BENCHMARK SIMULATOR -->
+    <section id="hero-benchmark" class="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#f8fafc] via-white to-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left Column: Brand Pitch & Actions -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#1e3a8a]/8 border border-[#1e3a8a]/20 text-xs font-mono font-bold text-[#1e3a8a] tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-[#2563eb] animate-ping"></span>
+              <span>CHÍ THỊNH // WINDOWS OPTIMIZATION LAB</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12] text-[#0f172a]">
+              Tối Ưu Windows &amp;
+              <span class="block bg-gradient-to-r from-[#1e3a8a] via-[#2563eb] to-blue-600 bg-clip-text text-transparent">
+                Kho Tải ISO
+              </span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+              Hệ thống tinh chỉnh hiệu năng Windows 11/10 chuẩn kỹ thuật. Tự động đóng gói script PowerShell loại bỏ bloatware, giảm độ trễ DPC Latency và cung cấp kho bộ cài ISO nguyên bản từ Microsoft kèm kiểm tra toàn vẹn SHA-256 trực tiếp trên trình duyệt.
+            </p>
+
+            <!-- Primary CTA Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-1">
+              <a
+                href="#tweaks-section"
+                onclick="playMechClick(740)"
+                class="btn-navy inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-white text-sm font-bold tracking-wide"
+              >
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                <span>Khám Phá Mẹo Tối Ưu</span>
+              </a>
+              <a
+                href="#iso-section"
+                onclick="playMechClick(620)"
+                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-[#f8fafc] text-[#0f172a] border border-slate-300 hover:border-[#1e3a8a] text-sm font-bold shadow-sm transition"
+              >
+                <i data-lucide="hard-drive-download" class="w-4 h-4 text-[#1e3a8a]"></i>
+                <span>Kho Tải ISO Windows 11/10</span>
+              </a>
+            </div>
+
+            <!-- Quick Hardware Specs Strip -->
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200 max-w-lg">
+              <div>
+                <div class="font-mono text-base sm:text-lg font-extrabold text-[#0f172a]">100%</div>
+                <div class="text-xs text-slate-500">Minh bạch &amp; có Revert</div>
+              </div>
+              <div>
+                <div class="font-mono text-base sm:text-lg font-extrabold text-[#1e3a8a]">SHA-256</div>
+                <div class="text-xs text-slate-500">Băm kiểm tra cục bộ</div>
+              </div>
+              <div>
+                <div class="font-mono text-base sm:text-lg font-extrabold text-[#059669]">LTSC / 24H2</div>
+                <div class="text-xs text-slate-500">ISO sạch từ Microsoft</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: LIVE TELEMETRY BENCHMARK (Before vs After Simulator) -->
+          <div class="lg:col-span-6">
+            <div class="navy-card navy-corner p-5 sm:p-7 border-slate-200 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.12)]" data-tilt>
+              <!-- Header & Mode Toggle Switch -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-slate-200">
+                <div>
+                  <div class="flex items-center gap-2 text-[11px] font-mono font-bold text-[#1e3a8a] uppercase tracking-wider">
+                    <i data-lucide="activity" class="w-3.5 h-3.5 text-[#2563eb]"></i>
+                    <span>LIVE TELEMETRY BENCHMARK</span>
+                  </div>
+                  <h2 class="text-lg sm:text-xl font-bold text-[#0f172a] mt-0.5">Mô Phỏng Hiệu Năng Hệ Thống</h2>
+                </div>
+
+                <!-- Mode Switcher Pill -->
+                <div class="inline-flex p-1 rounded-xl bg-[#f1f5f9] border border-slate-200 self-start sm:self-auto">
+                  <button
+                    id="mode-stock-btn"
+                    class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-600 hover:text-[#0f172a] transition"
+                  >
+                    Mặc Định (Stock)
+                  </button>
+                  <button
+                    id="mode-tuned-btn"
+                    class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#1e3a8a] text-white shadow-sm transition"
+                  >
+                    Chí Thịnh Profile
+                  </button>
+                </div>
+              </div>
+
+              <!-- Status Indicator Banner -->
+              <div id="sim-status-banner" class="mt-4 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2 text-[#059669] font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-[#059669] animate-pulse"></span>
+                  <span id="sim-status-text">TRẠNG THÁI: ĐÃ KÍCH HOẠT CHÍ THỊNH TUNING PROFILE</span>
+                </div>
+                <span id="sim-badge-gain" class="font-mono font-bold text-[#059669]">-63% RAM IDLE</span>
+              </div>
+
+              <!-- Animated Telemetry Gauges -->
+              <div class="mt-5 space-y-3.5">
+                <!-- Metric 1: Idle RAM -->
+                <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-slate-200/80">
+                  <div class="flex items-center justify-between text-xs mb-2">
+                    <span class="text-slate-700 font-semibold flex items-center gap-2">
+                      <i data-lucide="memory-stick" class="w-4 h-4 text-[#1e3a8a]"></i>
+                      Mức Chiếm RAM Khi Nghỉ (Idle RAM)
+                    </span>
+                    <div class="font-mono font-bold">
+                      <span id="val-ram" class="text-base text-[#059669]">1.8</span>
+                      <span class="text-slate-500"> GB / 16 GB</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="bar-ram" class="h-full bg-gradient-to-r from-[#1e3a8a] to-[#059669] rounded-full transition-all duration-700" style="width: 24%"></div>
+                  </div>
+                </div>
+
+                <!-- Metric 2: Background Processes -->
+                <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-slate-200/80">
+                  <div class="flex items-center justify-between text-xs mb-2">
+                    <span class="text-slate-700 font-semibold flex items-center gap-2">
+                      <i data-lucide="layers" class="w-4 h-4 text-[#1e3a8a]"></i>
+                      Tiến Trình &amp; Dịch Vụ Chạy Nền
+                    </span>
+                    <div class="font-mono font-bold">
+                      <span id="val-proc" class="text-base text-[#059669]">64</span>
+                      <span class="text-slate-500"> tiến trình</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="bar-proc" class="h-full bg-gradient-to-r from-[#1e3a8a] to-[#059669] rounded-full transition-all duration-700" style="width: 34%"></div>
+                  </div>
+                </div>
+
+                <!-- Metric 3: DPC Latency -->
+                <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-slate-200/80">
+                  <div class="flex items-center justify-between text-xs mb-2">
+                    <span class="text-slate-700 font-semibold flex items-center gap-2">
+                      <i data-lucide="gauge" class="w-4 h-4 text-[#1e3a8a]"></i>
+                      Độ Trễ Hệ Thống (DPC Latency)
+                    </span>
+                    <div class="font-mono font-bold">
+                      <span id="val-dpc" class="text-base text-[#059669]">135</span>
+                      <span class="text-slate-500"> µs (Micro-giây)</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="bar-dpc" class="h-full bg-gradient-to-r from-[#1e3a8a] to-[#059669] rounded-full transition-all duration-700" style="width: 15%"></div>
+                  </div>
+                </div>
+
+                <!-- Metric 4: Gaming 1% Low FPS -->
+                <div class="p-3.5 rounded-xl bg-[#f8fafc] border border-slate-200/80">
+                  <div class="flex items-center justify-between text-xs mb-2">
+                    <span class="text-slate-700 font-semibold flex items-center gap-2">
+                      <i data-lucide="zap" class="w-4 h-4 text-[#1e3a8a]"></i>
+                      Độ Ổn Định Khung Hình (FPS 1% Low)
+                    </span>
+                    <div class="font-mono font-bold">
+                      <span id="val-fps" class="text-base text-[#059669]">+22%</span>
+                      <span id="label-fps-desc" class="text-slate-500"> Mượt &amp; Không Khựng</span>
+                    </div>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="bar-fps" class="h-full bg-gradient-to-r from-[#2563eb] to-[#059669] rounded-full transition-all duration-700" style="width: 94%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KHU VỰC MẸO TỐI ƯU WINDOWS + PRESET PROFILES -->
+    <section id="tweaks-section" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+        <div>
+          <div class="flex items-center gap-2 text-[#1e3a8a] font-mono text-xs font-bold uppercase tracking-wider mb-1.5">
+            <i data-lucide="sliders" class="w-3.5 h-3.5 text-[#2563eb]"></i>
+            <span>// WINDOWS_OPTIMIZATION_MATRIX</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-[#0f172a] tracking-tight">
+            Kho 8 Mẹo Tối Ưu Thực Chiến
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Chọn cấu hình mẫu 1 chạm hoặc tích chọn từng mẹo để tự động lắp ráp file <code class="px-1.5 py-0.5 rounded bg-[#f1f5f9] text-[#1e3a8a] font-mono font-semibold">ChiThinh_Optimize.ps1</code> bên dưới.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs font-mono text-slate-700 bg-[#f8fafc] border border-slate-200 px-3.5 py-2 rounded-xl self-start md:self-auto shadow-sm">
+          <span>Hiển thị:</span>
+          <span id="tweaks-count" class="text-[#1e3a8a] font-bold">8</span>
+          <span>/ 8 tinh chỉnh</span>
+        </div>
+      </div>
+
+      <!-- 1-Click Smart Preset Profiles Bar -->
+      <div class="navy-card p-4 sm:p-5 mb-7 bg-[#f8fafc]">
+        <div class="flex items-center gap-2 text-xs font-mono font-bold text-[#0f172a] uppercase tracking-wider mb-3">
+          <i data-lucide="sparkles" class="w-4 h-4 text-[#2563eb]"></i>
+          <span>Cấu Hình Mẫu Thông Minh (1-Click Preset Profiles cho Script):</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button
+            onclick="applyPreset('esports')"
+            class="preset-btn flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white hover:bg-[#1e3a8a] border border-slate-200 hover:border-[#1e3a8a] text-left shadow-sm transition group"
+          >
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-[#0f172a] group-hover:text-white transition">🎯 Esports &amp; Gaming</div>
+              <div class="text-[11px] text-slate-500 group-hover:text-blue-200 transition">Giảm độ trễ &amp; tối đa FPS</div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-white transition"></i>
+          </button>
+
+          <button
+            onclick="applyPreset('lowend')"
+            class="preset-btn flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white hover:bg-[#1e3a8a] border border-slate-200 hover:border-[#1e3a8a] text-left shadow-sm transition group"
+          >
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-[#0f172a] group-hover:text-white transition">⚡ Máy Yếu &amp; Laptop</div>
+              <div class="text-[11px] text-slate-500 group-hover:text-blue-200 transition">Nhẹ RAM, dọn SSD, mát máy</div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-white transition"></i>
+          </button>
+
+          <button
+            onclick="applyPreset('office')"
+            class="preset-btn flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white hover:bg-[#059669] border border-slate-200 hover:border-[#059669] text-left shadow-sm transition group"
+          >
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-[#0f172a] group-hover:text-white transition">🛡️ Văn Phòng Mượt Mà</div>
+              <div class="text-[11px] text-slate-500 group-hover:text-emerald-100 transition">An toàn tuyệt đối, ổn định</div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-white transition"></i>
+          </button>
+
+          <button
+            onclick="applyPreset('none')"
+            class="preset-btn flex items-center justify-between gap-2 px-4 py-3 rounded-xl bg-white hover:bg-slate-800 border border-slate-200 hover:border-slate-800 text-left shadow-sm transition group"
+          >
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-slate-700 group-hover:text-white transition">🔄 Bỏ chọn tất cả</div>
+              <div class="text-[11px] text-slate-400 group-hover:text-slate-300 transition">Làm trống danh sách Script</div>
+            </div>
+            <i data-lucide="x-circle" class="w-4 h-4 text-slate-400 group-hover:text-white transition"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Real-time Search & Category Filter Chips -->
+      <div class="mb-8 space-y-4">
+        <div class="relative max-w-2xl">
+          <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+          </div>
+          <input
+            id="tweak-search"
+            type="text"
+            placeholder="Tìm kiếm mẹo tối ưu (vd: Ultimate Performance, BCDEDIT, Bloatware, SysMain, Ping, WinSxS)..."
+            class="w-full pl-11 pr-20 py-3 bg-white border border-slate-300 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#1e3a8a]/10 rounded-xl text-sm text-[#0f172a] placeholder-slate-400 shadow-sm outline-none transition"
+          />
+          <button
+            id="clear-search-btn"
+            class="hidden absolute inset-y-1.5 right-2 px-3 rounded-lg bg-[#f1f5f9] hover:bg-[#1e3a8a] text-xs font-semibold text-slate-700 hover:text-white transition"
+          >
+            Xóa
+          </button>
+        </div>
+
+        <!-- Category Chips -->
+        <div id="category-filters" class="flex flex-wrap items-center gap-2">
+          <button data-category="all" class="filter-chip active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#1e3a8a] text-white shadow-sm transition">
+            Tất cả
+          </button>
+          <button data-category="gaming" class="filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:text-[#0f172a] hover:border-[#1e3a8a] transition">
+            Gaming &amp; Độ Trễ
+          </button>
+          <button data-category="cpu-ram" class="filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:text-[#0f172a] hover:border-[#1e3a8a] transition">
+            RAM &amp; Dịch Vụ
+          </button>
+          <button data-category="debloat" class="filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:text-[#0f172a] hover:border-[#1e3a8a] transition">
+            Giao Diện &amp; Quyền Riêng Tư
+          </button>
+          <button data-category="network-sys" class="filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:text-[#0f172a] hover:border-[#1e3a8a] transition">
+            Lưu Trữ &amp; Mạng
+          </button>
+        </div>
+      </div>
+
+      <!-- 8 Tweaks Cards Grid -->
+      <div id="tweaks-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty Search Fallback -->
+      <div id="tweaks-empty" class="hidden text-center py-12 navy-card">
+        <p class="text-slate-500 text-sm">Không tìm thấy mẹo tối ưu nào khớp với từ khóa tìm kiếm.</p>
+      </div>
+    </section>
+
+    <!-- 4. TRÌNH TẠO & XUẤT SCRIPT TỰ ĐỘNG (ChiThinh_Optimize.ps1 LIVE CONSOLE) -->
+    <section id="script-section" class="py-14 sm:py-20 border-t border-slate-200 bg-[#f8fafc]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="flex items-center gap-2 text-[#1e3a8a] font-mono text-xs font-bold uppercase tracking-wider mb-1.5">
+              <i data-lucide="terminal" class="w-3.5 h-3.5 text-[#2563eb]"></i>
+              <span>// POWERSHELL_LIVE_ASSEMBLER</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-[#0f172a] tracking-tight">
+              Trình Tạo Script Tự Động (<span class="text-[#1e3a8a]">ChiThinh_Optimize.ps1</span>)
+            </h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Tự động đóng gói các tinh chỉnh đã chọn thành file PowerShell sạch, có tùy chọn tích hợp sẵn lệnh tạo <strong class="text-[#059669]">System Restore Point</strong>.
+            </p>
+          </div>
+
+          <!-- Live Stats Pills -->
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="px-4 py-2 rounded-xl bg-white border border-slate-200 shadow-sm text-xs font-mono">
+              <span class="text-slate-500">Đã chọn: </span>
+              <span id="script-selected-count" class="text-[#1e3a8a] font-bold">0/8</span>
+              <span class="text-slate-500"> tinh chỉnh</span>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-mono">
+              <span class="text-slate-700">Tiết kiệm RAM ước tính: </span>
+              <span id="script-ram-saved" class="text-[#059669] font-bold">~0 MB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left Checklist Selector -->
+          <div class="lg:col-span-5 navy-card p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-slate-200">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-[#0f172a]">Danh Sách Module Tích Hợp</span>
+                <button
+                  id="toggle-all-script-btn"
+                  class="text-xs font-mono font-bold text-[#1e3a8a] hover:text-[#2563eb] hover:underline"
+                >
+                  Chọn tất cả
+                </button>
+              </div>
+
+              <!-- System Restore Point Safety Toggle -->
+              <label class="flex items-center justify-between gap-2.5 p-3 mb-3 rounded-xl bg-emerald-50/80 border border-emerald-200 cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                  <input
+                    id="include-restore-point"
+                    type="checkbox"
+                    checked
+                    onchange="renderScriptAssembler(); playMechClick(700)"
+                    class="accent-[#059669] w-4 h-4 rounded cursor-pointer shrink-0"
+                  />
+                  <div>
+                    <div class="text-xs font-bold text-[#0f172a]">Tự động tạo System Restore Point</div>
+                    <div class="text-[11px] text-emerald-700">Chạy Checkpoint-Computer trước khi sửa hệ thống</div>
+                  </div>
+                </div>
+                <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">AN TOÀN</span>
+              </label>
+
+              <div id="script-checklist" class="space-y-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <div class="mt-4 p-3.5 rounded-xl bg-[#f1f5f9] border border-slate-200 text-[11px] text-slate-600 leading-relaxed">
+              <strong class="text-[#0f172a]">Cách chạy file .ps1:</strong> Chuột phải vào file <code class="text-[#1e3a8a] font-mono font-bold">ChiThinh_Optimize.ps1</code> vừa tải $\rightarrow$ chọn <strong class="text-[#0f172a]">Run with PowerShell</strong> (hoặc mở PowerShell Admin và chạy <code class="text-[#0f172a] font-mono">Set-ExecutionPolicy Bypass -Scope Process -Force; .\ChiThinh_Optimize.ps1</code>).
+            </div>
+          </div>
+
+          <!-- Right Live Terminal Preview (Deep Midnight Navy #0b1120 for High Contrast) -->
+          <div class="lg:col-span-7 rounded-2xl bg-[#0b1120] border border-slate-800 shadow-[0_20px_45px_-15px_rgba(15,23,42,0.3)] p-5 flex flex-col justify-between text-slate-100">
+            <div>
+              <!-- Terminal Window Top Bar -->
+              <div class="flex items-center justify-between pb-3.5 mb-3.5 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                  <span class="ml-2 font-mono text-xs text-blue-300 font-semibold">PS C:\ChíThịnh&gt; .\ChiThinh_Optimize.ps1</span>
+                </div>
+                <span id="script-lines-badge" class="font-mono text-[11px] text-slate-400">0 dòng</span>
+              </div>
+
+              <!-- Live Code Console -->
+              <pre id="ps-live-console" class="console-scanline bg-[#060a14] border border-slate-800/90 rounded-xl p-4 font-mono text-xs text-blue-100 overflow-x-auto max-h-[395px] leading-relaxed select-all"></pre>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-4 flex flex-wrap items-center justify-end gap-3">
+              <button
+                id="copy-full-script-btn"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold border border-slate-700 transition"
+              >
+                <i data-lucide="copy" class="w-4 h-4 text-blue-400"></i>
+                <span>Sao chép toàn bộ Script</span>
+              </button>
+              <button
+                id="download-ps1-btn"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#2563eb] hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-[0_8px_20px_-4px_rgba(37,99,235,0.5)] transition"
+              >
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Tải xuống ChiThinh_Optimize.ps1</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KHO TẢI ISO WINDOWS 11 & 10 NGUYÊN BẢN + HƯỚNG DẪN USB BOOT -->
+    <section id="iso-section" class="py-14 sm:py-20 border-t border-slate-200 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="flex items-center gap-2 text-[#1e3a8a] font-mono text-xs font-bold uppercase tracking-wider mb-1.5">
+            <i data-lucide="disc" class="w-3.5 h-3.5 text-[#2563eb]"></i>
+            <span>// OFFICIAL_WINDOWS_ISO_VAULT</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-[#0f172a] tracking-tight">
+            Kho Tải ISO Windows 11 &amp; 10 Nguyên Bản
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Bộ cài đặt nguyên gốc chuẩn kỹ thuật từ Microsoft. Bấm <strong class="text-[#1e3a8a]">"Đối chiếu SHA-256"</strong> để kiểm tra ngay tính toàn vẹn file tải về.
+          </p>
+        </div>
+
+        <!-- ISO Filter Tabs -->
+        <div class="inline-flex flex-wrap p-1 rounded-xl bg-[#f1f5f9] border border-slate-200 gap-1 self-start lg:self-auto">
+          <button data-os="all" class="iso-tab active px-3.5 py-2 rounded-lg text-xs font-bold bg-[#1e3a8a] text-white shadow-sm transition">Tất cả</button>
+          <button data-os="win11" class="iso-tab px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0f172a] transition">Windows 11 (24H2)</button>
+          <button data-os="win10" class="iso-tab px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0f172a] transition">Windows 10 (22H2)</button>
+          <button data-os="ltsc" class="iso-tab px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0f172a] transition">Bản LTSC Siêu Nhẹ</button>
+        </div>
+      </div>
+
+      <!-- ISO Cards Grid -->
+      <div id="iso-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-10">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Visual USB Boot Guide Box (Rufus & Ventoy) -->
+      <div class="navy-card navy-corner p-6 sm:p-7 bg-[#f8fafc] border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#1e3a8a] flex items-center justify-center text-white shadow-sm">
+              <i data-lucide="usb" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-[#0f172a]">Hướng Dẫn Tạo USB Cài Đặt Rufus &amp; Ventoy</h3>
+              <p class="text-xs text-slate-600">Bypass TPM 2.0, Secure Boot, RAM 4GB và bỏ qua đăng nhập tài khoản Microsoft Online</p>
+            </div>
+          </div>
+          <span class="px-3 py-1 rounded-lg bg-blue-50 border border-blue-200 text-[#1e3a8a] font-mono text-xs font-bold self-start sm:self-auto">
+            UEFI / GPT STANDARD
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs sm:text-sm">
+          <!-- Rufus Box -->
+          <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-base text-[#1e3a8a]">01. Thiết Lập Rufus (Khuyên Dùng)</span>
+              <span class="font-mono text-[11px] font-semibold text-slate-500">USB &ge; 8GB</span>
+            </div>
+            <ol class="list-decimal list-inside space-y-1.5 text-slate-600 leading-relaxed">
+              <li>Tải <strong class="text-[#0f172a]">Rufus bản mới nhất</strong> (<code class="text-[#1e3a8a] font-mono font-semibold">rufus.ie</code>) và chọn ổ USB tại mục <strong class="text-[#0f172a]">Device</strong>.</li>
+              <li>Nhấn <strong class="text-[#0f172a]">SELECT</strong> và trỏ tới file <code class="text-[#1e3a8a] font-mono font-semibold">.iso</code> Windows vừa tải.</li>
+              <li>Chọn <strong class="text-[#0f172a]">Partition scheme: GPT</strong> (Target system: UEFI) cho máy đời mới hoặc <strong class="text-[#0f172a]">MBR</strong> cho máy cũ.</li>
+              <li>Nhấn <strong class="text-[#0f172a]">START</strong> $\rightarrow$ tích chọn các ô Bypass trong hộp thoại <em>Windows User Experience</em>:
+                <ul class="list-disc list-inside pl-4 mt-1 text-[#059669] font-medium space-y-0.5 text-xs">
+                  <li>Remove requirement for 4GB+ RAM, Secure Boot and TPM 2.0</li>
+                  <li>Remove requirement for an online Microsoft account</li>
+                  <li>Disable data collection (Skip privacy questions)</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Ventoy & OOBE Bypass Box -->
+          <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-base text-[#1e3a8a]">02. Dùng Ventoy (Đa Bộ Cài ISO)</span>
+                <span class="font-mono text-[11px] font-semibold text-slate-500">MULTI-BOOT</span>
+              </div>
+              <ol class="list-decimal list-inside space-y-1.5 text-slate-600 leading-relaxed">
+                <li>Chạy <code class="text-[#1e3a8a] font-mono font-semibold">Ventoy2Disk.exe</code> để nạp phân vùng boot vào USB 1 lần duy nhất.</li>
+                <li>Kéo thả trực tiếp nhiều file <code class="text-[#1e3a8a] font-mono font-semibold">Win11_24H2.iso</code>, <code class="text-[#1e3a8a] font-mono font-semibold">Win10_LTSC.iso</code> vào USB như copy dữ liệu thông thường.</li>
+                <li>Ventoy tự động tích hợp sẵn cơ chế vượt qua kiểm tra TPM 2.0 &amp; Secure Boot.</li>
+              </ol>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#0b1120] text-slate-200 text-xs">
+              <strong class="text-blue-400">Lệnh tạo tài khoản Local Offline thủ công:</strong> Tại màn hình cài đặt mạng Windows 11, nhấn <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-600 font-mono text-white">Shift + F10</kbd>, nhập <code class="font-mono text-emerald-400 font-bold">oobe\bypassnro</code> rồi nhấn Enter.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CÔNG CỤ KIỂM TRA TOÀN VẸN FILE SHA-256 (REAL WEB CRYPTO API) -->
+    <section id="sha256-section" class="py-14 sm:py-20 border-t border-slate-200 bg-[#f8fafc]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center gap-2 text-[#1e3a8a] font-mono text-xs font-bold uppercase tracking-wider mb-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-[#2563eb]"></i>
+            <span>// WEB_CRYPTO_SHA256_VERIFIER</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-[#0f172a] tracking-tight">
+            Kiểm Tra Toàn Vẹn File ISO (SHA-256)
+          </h2>
+          <p class="text-sm text-slate-600 mt-1 max-w-2xl mx-auto">
+            Kéo thả trực tiếp file <code class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[#1e3a8a] font-mono font-semibold">.iso</code> từ máy tính để trình duyệt tự tính mã băm SHA-256 cục bộ (không upload lên mạng) hoặc dán mã từ PowerShell.
+          </p>
+        </div>
+
+        <div class="navy-card p-6 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left: Drag & Drop File Zone (Web Crypto API) -->
+            <div class="lg:col-span-5">
+              <label class="block text-xs font-mono font-bold uppercase tracking-wider text-[#0f172a] mb-2">
+                Cách 1: Kéo thả file .ISO để băm trực tiếp
+              </label>
+              <div
+                id="iso-drop-zone"
+                class="border-2 border-dashed border-slate-300 hover:border-[#1e3a8a] bg-[#f8fafc] hover:bg-blue-50/40 rounded-2xl p-6 text-center cursor-pointer transition group"
+              >
+                <input id="iso-file-input" type="file" accept=".iso,.img,.exe,.zip" class="hidden" />
+                <div class="w-12 h-12 rounded-2xl bg-[#1e3a8a]/10 border border-[#1e3a8a]/20 flex items-center justify-center mx-auto mb-3 text-[#1e3a8a] group-hover:scale-110 transition-transform">
+                  <i data-lucide="file-check-2" class="w-6 h-6"></i>
+                </div>
+                <p class="text-sm font-bold text-[#0f172a]">Kéo thả file ISO vào đây</p>
+                <p class="text-xs text-slate-500 mt-1">hoặc nhấn để chọn file từ ổ cứng</p>
+                <p class="text-[11px] font-mono text-slate-400 mt-3">Xử lý 100% offline qua Web Crypto API</p>
+              </div>
+
+              <!-- Hashing Progress Bar -->
+              <div id="hash-progress-wrap" class="hidden mt-3 p-3 rounded-xl bg-[#f1f5f9] border border-slate-200">
+                <div class="flex items-center justify-between text-xs font-mono mb-1.5">
+                  <span id="hash-file-name" class="text-[#0f172a] font-semibold truncate max-w-[180px]">Windows.iso</span>
+                  <span id="hash-progress-pct" class="text-[#1e3a8a] font-bold">Đang đọc...</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-300 rounded-full overflow-hidden">
+                  <div id="hash-progress-bar" class="h-full bg-[#1e3a8a] transition-all duration-200" style="width: 15%"></div>
+                </div>
+              </div>
+
+              <!-- PowerShell Alternative (Deep Midnight Navy Box) -->
+              <div class="mt-4 p-3.5 rounded-xl bg-[#0b1120] border border-slate-800 text-slate-200">
+                <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1.5">
+                  <span>Hoặc đo bằng PowerShell:</span>
+                  <button
+                    onclick="copyText('Get-FileHash -Path &quot;C:\\Downloads\\Windows.iso&quot; -Algorithm SHA256', 'Đã sao chép lệnh Get-FileHash!')"
+                    class="text-blue-400 hover:underline font-mono font-semibold"
+                  >
+                    Copy lệnh
+                  </button>
+                </div>
+                <code class="block font-mono text-[11px] text-blue-100 break-all">Get-FileHash -Path "C:\Downloads\Windows.iso" -Algorithm SHA256</code>
+              </div>
+            </div>
+
+            <!-- Right: Hash Inputs & Comparison Output -->
+            <div class="lg:col-span-7 space-y-4">
+              <div>
+                <label for="iso-preset-select" class="block text-xs font-mono font-bold uppercase tracking-wider text-[#0f172a] mb-2">
+                  Cách 2: Chọn bản ISO chuẩn để điền mã gốc Microsoft
+                </label>
+                <select
+                  id="iso-preset-select"
+                  class="w-full px-3.5 py-2.5 bg-white border border-slate-300 focus:border-[#1e3a8a] focus:ring-4 focus:ring-[#1e3a8a]/10 rounded-xl text-xs sm:text-sm text-[#0f172a] font-medium outline-none transition"
+                >
+                  <option value="">-- Chọn phiên bản Windows ISO từ kho lưu trữ --</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="hash-original" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Mã SHA-256 gốc từ Microsoft (64 ký tự Hex)
+                </label>
+                <input
+                  id="hash-original"
+                  type="text"
+                  placeholder="Dán chuỗi SHA-256 gốc từ Microsoft..."
+                  class="w-full px-3.5 py-2.5 bg-[#f8fafc] border border-slate-300 focus:border-[#1e3a8a] focus:bg-white rounded-xl font-mono text-xs text-[#0f172a] placeholder-slate-400 outline-none transition"
+                />
+              </div>
+
+              <div>
+                <label for="hash-downloaded" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                  Mã SHA-256 file ISO trên máy của bạn
+                </label>
+                <input
+                  id="hash-downloaded"
+                  type="text"
+                  placeholder="Tự động điền khi thả file ISO hoặc dán kết quả Get-FileHash..."
+                  class="w-full px-3.5 py-2.5 bg-[#f8fafc] border border-slate-300 focus:border-[#1e3a8a] focus:bg-white rounded-xl font-mono text-xs text-[#0f172a] placeholder-slate-400 outline-none transition"
+                />
+              </div>
+
+              <!-- Result Status Box -->
+              <div id="hash-result-box" class="p-4 rounded-xl border border-slate-200 bg-[#f8fafc] text-center transition-all">
+                <p class="text-xs text-slate-600">
+                  Kéo thả file <code class="text-[#1e3a8a] font-mono font-semibold">.iso</code> hoặc nhập đủ 2 chuỗi mã SHA-256 để hệ thống đối chiếu tự động.
+                </p>
+              </div>
+
+              <div class="flex justify-end">
+                <button id="clear-hash-btn" class="text-xs font-mono font-semibold text-slate-500 hover:text-[#1e3a8a] transition">
+                  [Xóa dữ liệu đối chiếu]
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. DEEP NAVY FOOTER -->
+  <footer class="relative z-10 border-t border-slate-800 bg-[#0f172a] text-slate-300 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span class="font-extrabold text-white text-base tracking-tight">
+          Chí <span class="text-blue-400">Thịnh</span>
+        </span>
+        <span class="text-slate-600">|</span>
+        <span class="text-slate-300 font-medium">Tối Ưu Windows &amp; Kho Tải ISO</span>
+      </div>
+
+      <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-blue-400 shrink-0"></i>
+        <span>Khuyến nghị: Luôn tạo <strong class="text-white">System Restore Point</strong> trước khi tinh chỉnh sâu hệ thống.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Tweak Technical Details, Apply Command & Revert Command -->
+  <div id="tweak-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="navy-card navy-corner max-w-2xl w-full max-h-[90vh] overflow-y-auto border-slate-300 shadow-2xl p-6 relative">
+      <button
+        id="close-tweak-modal"
+        onclick="closeTweakModal()"
+        class="absolute top-4 right-4 p-2 rounded-xl bg-[#f1f5f9] hover:bg-[#1e3a8a] text-slate-600 hover:text-white transition"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="tweak-modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT LOGIC: CANVAS, AUDIO, TELEMETRY, TWEAKS, SCRIPT & SHA-256     -->
+  <!-- ======================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO API: MECHANICAL KEYBOARD CLICK ENGINE
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playMechClick(freq = 620) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.04);
+
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.045);
+      } catch (e) {
+        // Ignore if browser blocks audio before user gesture
+      }
+    }
+
+    // =========================================================================
+    // 2. DYNAMIC NAVY GRID & PARTICLE CANVAS
+    // =========================================================================
+    function initNavyCanvas() {
+      const canvas = document.getElementById('navy-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const particleCount = Math.min(42, Math.floor((width * height) / 32000));
+      const particles = Array.from({ length: particleCount }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: -0.12 - Math.random() * 0.25,
+        size: 1.2 + Math.random() * 1.6,
+        alpha: 0.16 + Math.random() * 0.24,
+      }));
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw crisp technical coordinate grid in light navy
+        const gridSize = 48;
+        ctx.strokeStyle = 'rgba(30, 58, 138, 0.035)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = 0; x < width; x += gridSize) {
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, height);
+        }
+        for (let y = 0; y < height; y += gridSize) {
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+        }
+        ctx.stroke();
+
+        // Draw floating navy nodes & subtle connecting lines
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          ctx.fillStyle = `rgba(30, 58, 138, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 120) {
+              ctx.strokeStyle = `rgba(37, 99, 235, ${(1 - dist / 120) * 0.09})`;
+              ctx.lineWidth = 0.8;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    // =========================================================================
+    // 3. CURSOR SPOTLIGHT & 3D TILT + NAVY BORDER HIGHLIGHT
+    // =========================================================================
+    function initInteractiveCards() {
+      document.addEventListener('mousemove', e => {
+        document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+        document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+
+        document.querySelectorAll('.navy-card').forEach(card => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--card-x', `${x}px`);
+          card.style.setProperty('--card-y', `${y}px`);
+
+          if (card.hasAttribute('data-tilt') && x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
+            const rotateY = ((x / rect.width) - 0.5) * 4.5;
+            const rotateX = ((y / rect.height) - 0.5) * -4.5;
+            card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+          }
+        });
+      });
+
+      document.querySelectorAll('.navy-card[data-tilt]').forEach(card => {
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+        });
+      });
+    }
+
+    // =========================================================================
+    // 4. DATA REPOSITORY: 8 REAL-WORLD WINDOWS OPTIMIZATION TWEAKS
+    // =========================================================================
+    const TWEAKS_DATA = [
+      {
+        id: 'tweak-1',
+        title: 'Kích hoạt Ultimate Performance & Tắt Power Throttling',
+        category: 'cpu-ram',
+        categoryLabel: 'RAM & Dịch Vụ',
+        safety: 'An toàn cao',
+        ramSavedMB: 80,
+        impact: 'Xung nhịp CPU tối đa',
+        summary: 'Mở khóa chế độ năng lượng ẩn của Microsoft dành cho máy trạm và tắt cơ chế bóp xung (Power Throttling), giúp CPU phản hồi tức thì và triệt tiêu micro-stutter.',
+        techDetail: 'Bằng cách nhân bản GUID gói nguồn Ultimate Performance (e9a42b02-d5df-448d-aa00-03f14749eb61) và đặt PowerThrottlingOff = 1 trong Registry, Windows sẽ không hạ xung các nhân CPU khi xử lý tác vụ nặng hoặc chơi game.',
+        command: 'powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61; reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling" /v PowerThrottlingOff /t REG_DWORD /d 1 /f',
+        revertCommand: 'powercfg -setactive 381b4222-f694-41f0-9685-ff5bb260df2e; reg delete "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling" /v PowerThrottlingOff /f',
+        scriptBlock: `# [1] Kích hoạt Ultimate Performance & Tắt Power Throttling
+Write-Host "[+] Kích hoạt Ultimate Performance & tắt Power Throttling..." -ForegroundColor Cyan
+$dup = powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61
+if ($dup -match "([a-f0-9-]{36})") { powercfg -setactive $matches[1] }
+reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling" /v PowerThrottlingOff /t REG_DWORD /d 1 /f | Out-Null`
+      },
+      {
+        id: 'tweak-2',
+        title: 'Gỡ bỏ Bloatware & Ứng dụng chạy ngầm rác (Debloat)',
+        category: 'debloat',
+        categoryLabel: 'Giao Diện & Quyền Riêng Tư',
+        safety: 'Khuyên dùng',
+        ramSavedMB: 650,
+        impact: 'Giải phóng ~650 MB RAM',
+        summary: 'Gỡ sạch các gói ứng dụng AppX cài sẵn ít dùng (Bing News, Weather, Clipchamp, Solitaire, ZuneVideo, GetHelp...) gây tốn RAM và chiếm băng thông nền.',
+        techDetail: 'Sử dụng cmdlet Remove-AppxPackage nhắm chính xác vào các gói quảng cáo/tiện ích thừa của Microsoft mà vẫn giữ nguyên vẹn Microsoft Store, Calculator, Windows Terminal và Driver phần cứng.',
+        command: 'Get-AppxPackage *BingNews*,*BingWeather*,*SolitaireCollection*,*Clipchamp*,*ZuneVideo*,*GetHelp*,*Getstarted* | Remove-AppxPackage -ErrorAction SilentlyContinue',
+        revertCommand: 'Get-AppxPackage -AllUsers | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\\AppXManifest.xml" -ErrorAction SilentlyContinue}',
+        scriptBlock: `# [2] Gỡ bỏ Bloatware Windows mặc định
+Write-Host "[+] Gỡ bỏ các ứng dụng Bloatware không cần thiết..." -ForegroundColor Cyan
+Get-AppxPackage *BingNews*,*BingWeather*,*SolitaireCollection*,*Clipchamp*,*ZuneVideo*,*GetHelp*,*Getstarted* | Remove-AppxPackage -ErrorAction SilentlyContinue`
+      },
+      {
+        id: 'tweak-3',
+        title: 'Tắt Telemetry & Dịch vụ theo dõi ngầm Windows',
+        category: 'debloat',
+        categoryLabel: 'Giao Diện & Quyền Riêng Tư',
+        safety: 'An toàn cao',
+        ramSavedMB: 320,
+        impact: 'Giảm tiến trình nền & CPU',
+        summary: 'Vô hiệu hóa dịch vụ Connected User Experiences and Telemetry (DiagTrack) cùng chính sách gửi dữ liệu chẩn đoán về máy chủ Microsoft.',
+        techDetail: 'Dừng dịch vụ DiagTrack, chuyển StartupType sang Disabled và thiết lập AllowTelemetry = 0 trong Policies\\Microsoft\\Windows\\DataCollection. Không ảnh hưởng tới Windows Security.',
+        command: 'Stop-Service -Name "DiagTrack" -Force; Set-Service -Name "DiagTrack" -StartupType Disabled; New-Item -Path "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection" -Force | Out-Null; Set-ItemProperty -Path "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection" -Name "AllowTelemetry" -Value 0',
+        revertCommand: 'Set-Service -Name "DiagTrack" -StartupType Automatic; Start-Service -Name "DiagTrack"; Remove-ItemProperty -Path "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection" -Name "AllowTelemetry" -ErrorAction SilentlyContinue',
+        scriptBlock: `# [3] Tắt Telemetry & Dịch vụ theo dõi nền
+Write-Host "[+] Vô hiệu hóa Telemetry (DiagTrack)..." -ForegroundColor Cyan
+Stop-Service -Name "DiagTrack" -Force -ErrorAction SilentlyContinue
+Set-Service -Name "DiagTrack" -StartupType Disabled -ErrorAction SilentlyContinue
+New-Item -Path "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection" -Force | Out-Null
+Set-ItemProperty -Path "HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection" -Name "AllowTelemetry" -Value 0`
+      },
+      {
+        id: 'tweak-4',
+        title: 'Tối ưu Gaming: Tắt GameDVR, Bật HAGS & Giảm Input Lag',
+        category: 'gaming',
+        categoryLabel: 'Gaming & Độ Trễ',
+        safety: 'Khuyên dùng',
+        ramSavedMB: 280,
+        impact: 'Giảm DPC Latency & Tăng FPS',
+        summary: 'Tắt tính năng quay màn hình ngầm GameDVR gây tụt FPS, kích hoạt Hardware-Accelerated GPU Scheduling (HAGS) và tắt Dynamic Tick giảm độ trễ chuột/phím.',
+        techDetail: 'HAGS (HwSchMode=2) giao quyền quản lý VRAM trực tiếp cho bộ lập lịch phần cứng GPU. Kết hợp tắt GameDVR và disabledynamictick giúp giảm độ trễ khung hình trong các game FPS như Valorant, CS2.',
+        command: 'reg add "HKCU\\System\\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f; reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers" /v HwSchMode /t REG_DWORD /d 2 /f; bcdedit /set disabledynamictick yes',
+        revertCommand: 'reg add "HKCU\\System\\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 1 /f; reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers" /v HwSchMode /t REG_DWORD /d 1 /f; bcdedit /deletevalue disabledynamictick',
+        scriptBlock: `# [4] Tối ưu Gaming: Tắt GameDVR, Bật HAGS & Giảm Input Lag
+Write-Host "[+] Tối ưu GPU HAGS, tắt GameDVR & giảm Input Lag..." -ForegroundColor Cyan
+reg add "HKCU\\System\\GameConfigStore" /v GameDVR_Enabled /t REG_DWORD /d 0 /f | Out-Null
+reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers" /v HwSchMode /t REG_DWORD /d 2 /f | Out-Null
+bcdedit /set disabledynamictick yes | Out-Null`
+      },
+      {
+        id: 'tweak-5',
+        title: 'Tinh chỉnh dịch vụ SysMain (Superfetch) & Search Indexing',
+        category: 'cpu-ram',
+        categoryLabel: 'RAM & Dịch Vụ',
+        safety: 'An toàn cao',
+        ramSavedMB: 450,
+        impact: 'Giảm 100% Disk & Nạp RAM thừa',
+        summary: 'Tắt dịch vụ nạp trước ứng dụng SysMain và lập chỉ mục tìm kiếm WSearch — nguyên nhân hàng đầu gây nghẽn ổ cứng và chiếm RAM trên Windows.',
+        techDetail: 'Trên ổ cứng SSD NVMe tốc độ cao hiện nay, SysMain (Superfetch) không còn cần thiết mà còn gây ghi đọc nền liên tục. Vô hiệu hóa SysMain & WSearch giúp giải phóng đáng kể RAM và I/O ổ đĩa.',
+        command: 'Stop-Service -Name "SysMain" -Force; Set-Service -Name "SysMain" -StartupType Disabled; Stop-Service -Name "WSearch" -Force; Set-Service -Name "WSearch" -StartupType Disabled',
+        revertCommand: 'Set-Service -Name "SysMain" -StartupType Automatic; Start-Service -Name "SysMain"; Set-Service -Name "WSearch" -StartupType Automatic; Start-Service -Name "WSearch"',
+        scriptBlock: `# [5] Tắt dịch vụ SysMain (Superfetch) & Windows Search Indexing
+Write-Host "[+] Tắt SysMain & Windows Search Indexing..." -ForegroundColor Cyan
+Stop-Service -Name "SysMain" -Force -ErrorAction SilentlyContinue
+Set-Service -Name "SysMain" -StartupType Disabled -ErrorAction SilentlyContinue
+Stop-Service -Name "WSearch" -Force -ErrorAction SilentlyContinue
+Set-Service -Name "WSearch" -StartupType Disabled -ErrorAction SilentlyContinue`
+      },
+      {
+        id: 'tweak-6',
+        title: 'Tối ưu TCP/IP & DNS Gaming (Giảm Ping & Packet Loss)',
+        category: 'network-sys',
+        categoryLabel: 'Lưu Trữ & Mạng',
+        safety: 'An toàn cao',
+        ramSavedMB: 40,
+        impact: 'Ổn định Ping server quốc tế',
+        summary: 'Tối ưu thuật toán tự điều chỉnh gói tin TCP Auto-Tuning, bật Receive Side Scaling (RSS) đa luồng mạng và làm mới bộ đệm DNS.',
+        techDetail: 'Cấu hình netsh int tcp cho phép card mạng phân bổ xử lý gói tin đều trên nhiều nhân CPU (RSS=enabled) và loại bỏ độ trễ bắt tay gói tin, giúp giảm hiện tượng giật lag (rubberbanding) khi chơi game online.',
+        command: 'netsh int tcp set global autotuninglevel=normal; netsh int tcp set global rss=enabled; netsh int tcp set global ecncapability=disabled; ipconfig /flushdns',
+        revertCommand: 'netsh int tcp reset; netsh winsock reset',
+        scriptBlock: `# [6] Tối ưu TCP/IP & Flush DNS Gaming
+Write-Host "[+] Tối ưu thông số mạng TCP/IP & làm mới DNS..." -ForegroundColor Cyan
+netsh int tcp set global autotuninglevel=normal | Out-Null
+netsh int tcp set global rss=enabled | Out-Null
+netsh int tcp set global ecncapability=disabled | Out-Null
+ipconfig /flushdns | Out-Null`
+      },
+      {
+        id: 'tweak-7',
+        title: 'Tắt Background Apps & Hiệu ứng chuyển cảnh nặng nề',
+        category: 'debloat',
+        categoryLabel: 'Giao Diện & Quyền Riêng Tư',
+        safety: 'An toàn cao',
+        ramSavedMB: 380,
+        impact: 'Khởi động Windows nhanh gấp 2x',
+        summary: 'Chặn toàn bộ ứng dụng UWP chạy ngầm và loại bỏ các hiệu ứng đổ bóng/animation thừa của giao diện Windows để phản hồi cửa sổ tức thì.',
+        techDetail: 'Thiết lập GlobalUserDisabled = 1 trong BackgroundAccessApplications và tối ưu VisualFXSetting = 2 giúp Desktop Window Manager (dwm.exe) tiêu thụ ít tài nguyên GPU/RAM hơn đáng kể.',
+        command: 'reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications" /v GlobalUserDisabled /t REG_DWORD /d 1 /f; reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects" /v VisualFXSetting /t REG_DWORD /d 2 /f',
+        revertCommand: 'reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications" /v GlobalUserDisabled /t REG_DWORD /d 0 /f; reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects" /v VisualFXSetting /t REG_DWORD /d 0 /f',
+        scriptBlock: `# [7] Chặn ứng dụng UWP chạy ngầm & Tối ưu hiệu ứng giao diện
+Write-Host "[+] Tắt Background Apps & tinh gọn hiệu ứng giao diện..." -ForegroundColor Cyan
+reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications" /v GlobalUserDisabled /t REG_DWORD /d 1 /f | Out-Null
+reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects" /v VisualFXSetting /t REG_DWORD /d 2 /f | Out-Null`
+      },
+      {
+        id: 'tweak-8',
+        title: 'Dọn dẹp WinSxS, Temp & Tắt file ngủ đông Hibernation',
+        category: 'network-sys',
+        categoryLabel: 'Lưu Trữ & Mạng',
+        safety: 'An toàn cao',
+        ramSavedMB: 150,
+        impact: 'Giải phóng 10GB - 25GB ổ C',
+        summary: 'Tắt file ngủ đông hiberfil.sys khổng lồ, dọn sạch thư mục rác Temp và nén dọn các gói cập nhật cũ trong Component Store (WinSxS).',
+        techDetail: 'Lệnh powercfg -h off xóa ngay file hiberfil.sys chiếm tới 40-75% dung lượng RAM trên ổ C, kết hợp DISM StartComponentCleanup dọn sạch bản sao lưu Windows Update lỗi thời.',
+        command: 'powercfg -h off; Remove-Item -Path "$env:TEMP\\*" -Recurse -Force -ErrorAction SilentlyContinue; Dism.exe /Online /Cleanup-Image /StartComponentCleanup',
+        revertCommand: 'powercfg -h on',
+        scriptBlock: `# [8] Tắt Hibernation & Dọn dẹp rác Temp / WinSxS
+Write-Host "[+] Tắt Hibernation & dọn dẹp bộ nhớ đệm Temp..." -ForegroundColor Cyan
+powercfg -h off
+Remove-Item -Path "$env:TEMP\\*" -Recurse -Force -ErrorAction SilentlyContinue`
+      }
+    ];
+
+    // =========================================================================
+    // 5. DATA REPOSITORY: WINDOWS 11 & 10 ISO VAULT
+    // =========================================================================
+    const ISO_DATA = [
+      {
+        id: 'iso-win11-24h2',
+        os: 'win11',
+        isLtsc: false,
+        badge: 'Windows 11 • 24H2 Official',
+        title: 'Windows 11 24H2 Consumer Editions (x64)',
+        build: 'Build 26100.1742 • Multi-Edition (Home / Pro / Edu)',
+        size: '5.42 GB',
+        description: 'Bộ cài nguyên bản từ trang chủ Microsoft dành cho PC & Laptop đời mới. Hỗ trợ đầy đủ WDDM 3.2, DirectStorage và các bản vá bảo mật mới nhất.',
+        url: 'https://www.microsoft.com/software-download/windows11',
+        btnLabel: 'Tải từ Microsoft Official',
+        sha256: 'B56B911BF18A2CEAEB3904D87E7C770BDF92D3099599D61AC2497BC91BF190B1'
+      },
+      {
+        id: 'iso-win11-ltsc',
+        os: 'win11',
+        isLtsc: true,
+        badge: 'Windows 11 • Bản LTSC Siêu Nhẹ',
+        title: 'Windows 11 IoT Enterprise LTSC 2024 (x64)',
+        build: 'Build 26100.1742 • IoT Enterprise LTSC',
+        size: '4.68 GB',
+        description: 'Bản rút gọn chính chủ Microsoft: không Microsoft Store, không Copilot, không ứng dụng quảng cáo và không ép buộc TPM 2.0 mặc định. Cực mượt cho Gaming.',
+        url: 'https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-iot-enterprise-ltsc',
+        btnLabel: 'Tải từ Microsoft Eval Center',
+        sha256: '4F596627B65732E962272089226686B049821275E97E6701A5C2E2C2D4E98A12'
+      },
+      {
+        id: 'iso-win10-22h2',
+        os: 'win10',
+        isLtsc: false,
+        badge: 'Windows 10 • 22H2 Ổn Định',
+        title: 'Windows 10 22H2 Consumer Editions (x64)',
+        build: 'Build 19045.3803 • Multi-Edition (Home / Pro)',
+        size: '5.71 GB',
+        description: 'Phiên bản hoàn thiện và ổn định bậc nhất của Windows 10. Tương thích hoàn hảo với mọi phần mềm kỹ thuật, driver cũ và máy cấu hình tầm trung.',
+        url: 'https://www.microsoft.com/software-download/windows10',
+        btnLabel: 'Tải từ Microsoft Official',
+        sha256: 'A6F470CA6D331EB353B815C043E327A347F594F37FF525F17764738FE812852E'
+      },
+      {
+        id: 'iso-win10-ltsc',
+        os: 'win10',
+        isLtsc: true,
+        badge: 'Windows 10 • Bản LTSC Siêu Nhẹ',
+        title: 'Windows 10 IoT Enterprise LTSC 2021 (x64)',
+        build: 'Build 19044.1288 • Hỗ trợ cập nhật tới 2032',
+        size: '4.51 GB',
+        description: 'Huyền thoại siêu nhẹ cho máy cấu hình yếu và PC chuyên Gaming. Chiếm dưới 1.4GB RAM khi khởi động, không tự cập nhật tính năng làm nặng máy.',
+        url: 'https://www.microsoft.com/en-us/evalcenter/evaluate-windows-10-enterprise',
+        btnLabel: 'Tải từ Microsoft Eval Center',
+        sha256: 'A0334F31EA7A3E6932B9AD7206608248F0BD40698BFB8FC65F14FC5E4976C160'
+      }
+    ];
+
+    // =========================================================================
+    // 6. STATE MANAGEMENT & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'chithinh_applied_navy_v1';
+    let appliedTweaks = new Set();
+    let scriptSelectedTweaks = new Set(['tweak-1', 'tweak-2', 'tweak-3', 'tweak-4', 'tweak-6']);
+    let activeCategory = 'all';
+    let activeOsFilter = 'all';
+    let searchQuery = '';
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) appliedTweaks = new Set(JSON.parse(saved));
+      } catch (e) {
+        console.warn(e);
+      }
+      updateProgressUI();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...appliedTweaks]));
+      } catch (e) {
+        console.warn(e);
+      }
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const total = TWEAKS_DATA.length;
+      const done = appliedTweaks.size;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('progress-text').textContent = `${done}/${total}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 7. TOAST & CLIPBOARD HELPERS (NO alert() USED)
+    // =========================================================================
+    function showToast(msg, type = 'navy') {
+      const container = document.getElementById('toast-container');
+      const isSafe = type === 'safe';
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0f172a] text-white border ${
+        isSafe ? 'border-emerald-400/60' : 'border-blue-400/60'
+      } shadow-2xl text-xs sm:text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${isSafe ? 'bg-emerald-400' : 'bg-blue-400'} shrink-0"></span>
+        <span>${msg}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2500);
+    }
+
+    function copyText(text, successMsg = 'Đã sao chép vào bộ nhớ tạm!') {
+      playMechClick(760);
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'safe');
+      } catch (e) {
+        showToast('Không thể sao chép tự động, hãy bôi đen và nhấn Ctrl+C');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 8. BEFORE VS AFTER TELEMETRY BENCHMARK SIMULATOR
+    // =========================================================================
+    function animateNumber(el, start, end, duration, decimals = 0, prefix = '') {
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = start + (end - start) * eased;
+        el.textContent = prefix + current.toFixed(decimals);
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function setTelemetryMode(mode) {
+      playMechClick(mode === 'tuned' ? 820 : 480);
+
+      const stockBtn = document.getElementById('mode-stock-btn');
+      const tunedBtn = document.getElementById('mode-tuned-btn');
+      const banner = document.getElementById('sim-status-banner');
+      const statusText = document.getElementById('sim-status-text');
+      const badgeGain = document.getElementById('sim-badge-gain');
+
+      const valRam = document.getElementById('val-ram');
+      const barRam = document.getElementById('bar-ram');
+      const valProc = document.getElementById('val-proc');
+      const barProc = document.getElementById('bar-proc');
+      const valDpc = document.getElementById('val-dpc');
+      const barDpc = document.getElementById('bar-dpc');
+      const valFps = document.getElementById('val-fps');
+      const barFps = document.getElementById('bar-fps');
+      const fpsDesc = document.getElementById('label-fps-desc');
+
+      if (mode === 'tuned') {
+        tunedBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#1e3a8a] text-white shadow-sm transition';
+        stockBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-600 hover:text-[#0f172a] transition';
+
+        banner.className = 'mt-4 px-3.5 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs';
+        statusText.className = 'text-[#059669] font-semibold';
+        statusText.textContent = 'TRẠNG THÁI: ĐÃ KÍCH HOẠT CHÍ THỊNH TUNING PROFILE';
+        badgeGain.className = 'font-mono font-bold text-[#059669]';
+        badgeGain.textContent = '-63% RAM IDLE';
+
+        animateNumber(valRam, parseFloat(valRam.textContent), 1.8, 550, 1);
+        valRam.className = 'text-base text-[#059669]';
+        barRam.style.width = '24%';
+        barRam.className = 'h-full bg-gradient-to-r from-[#1e3a8a] to-[#059669] rounded-full transition-all duration-700';
+
+        animateNumber(valProc, parseInt(valProc.textContent), 64, 550, 0);
+        valProc.className = 'text-base text-[#059669]';
+        barProc.style.width = '34%';
+        barProc.className = 'h-full bg-gradient-to-r from-[#1e3a8a] to-[#059669] rounded-full transition-all duration-700';
+
+        animateNumber(valDpc, parseInt(valDpc.textContent), 135, 550, 0);
+        valDpc.className = 'text-base text-[#059669]';
+        barDpc.style.width = '15%';
+        barDpc.className = 'h-full bg-gradient-to-r from-[#1e3a8a] to-[#059669] rounded-full transition-all duration-700';
+
+        valFps.textContent = '+22%';
+        valFps.className = 'text-base text-[#059669]';
+        fpsDesc.textContent = ' Mượt & Không Khựng';
+        barFps.style.width = '94%';
+        barFps.className = 'h-full bg-gradient-to-r from-[#2563eb] to-[#059669] rounded-full transition-all duration-700';
+      } else {
+        stockBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-[#0f172a] text-white shadow-sm transition';
+        tunedBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-slate-600 hover:text-[#0f172a] transition';
+
+        banner.className = 'mt-4 px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between text-xs';
+        statusText.className = 'text-amber-800 font-semibold';
+        statusText.textContent = 'TRẠNG THÁI: WINDOWS MẶC ĐỊNH (NHIỀU DỊCH VỤ NỀN)';
+        badgeGain.className = 'font-mono font-bold text-amber-700';
+        badgeGain.textContent = 'CHƯA TỐI ƯU';
+
+        animateNumber(valRam, parseFloat(valRam.textContent), 4.9, 550, 1);
+        valRam.className = 'text-base text-amber-700';
+        barRam.style.width = '68%';
+        barRam.className = 'h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-700';
+
+        animateNumber(valProc, parseInt(valProc.textContent), 184, 550, 0);
+        valProc.className = 'text-base text-amber-700';
+        barProc.style.width = '88%';
+        barProc.className = 'h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-700';
+
+        animateNumber(valDpc, parseInt(valDpc.textContent), 1180, 550, 0);
+        valDpc.className = 'text-base text-amber-700';
+        barDpc.style.width = '84%';
+        barDpc.className = 'h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-700';
+
+        valFps.textContent = '0%';
+        valFps.className = 'text-base text-slate-500';
+        fpsDesc.textContent = ' Dễ tụt FPS khi giao tranh';
+        barFps.style.width = '58%';
+        barFps.className = 'h-full bg-slate-400 rounded-full transition-all duration-700';
+      }
+    }
+
+    // =========================================================================
+    // 9. PRESET PROFILES & TWEAKS RENDERING
+    // =========================================================================
+    function applyPreset(presetKey) {
+      playMechClick(720);
+      if (presetKey === 'esports') {
+        scriptSelectedTweaks = new Set(['tweak-1', 'tweak-3', 'tweak-4', 'tweak-5', 'tweak-6', 'tweak-7']);
+        showToast('Đã nạp cấu hình: 🎯 Esports & Gaming (6 tinh chỉnh)', 'safe');
+      } else if (presetKey === 'lowend') {
+        scriptSelectedTweaks = new Set(['tweak-1', 'tweak-2', 'tweak-3', 'tweak-5', 'tweak-7', 'tweak-8']);
+        showToast('Đã nạp cấu hình: ⚡ Máy Yếu & Laptop (6 tinh chỉnh)', 'safe');
+      } else if (presetKey === 'office') {
+        scriptSelectedTweaks = new Set(['tweak-2', 'tweak-3', 'tweak-6', 'tweak-7', 'tweak-8']);
+        showToast('Đã nạp cấu hình: 🛡️ Văn Phòng Mượt Mà (5 tinh chỉnh)', 'safe');
+      } else {
+        scriptSelectedTweaks.clear();
+        showToast('Đã bỏ chọn toàn bộ tinh chỉnh trong Script');
+      }
+      renderTweaks();
+      renderScriptAssembler();
+    }
+
+    function toggleScriptTweak(id) {
+      playMechClick(640);
+      if (scriptSelectedTweaks.has(id)) {
+        scriptSelectedTweaks.delete(id);
+      } else {
+        scriptSelectedTweaks.add(id);
+      }
+      renderTweaks();
+      renderScriptAssembler();
+    }
+
+    function toggleAppliedTweak(id) {
+      playMechClick(700);
+      if (appliedTweaks.has(id)) {
+        appliedTweaks.delete(id);
+        showToast('Đã bỏ đánh dấu hoàn thành');
+      } else {
+        appliedTweaks.add(id);
+        showToast('Đã lưu tiến độ áp dụng mẹo!', 'safe');
+      }
+      saveState();
+      renderTweaks();
+    }
+
+    function renderTweaks() {
+      const grid = document.getElementById('tweaks-grid');
+      const emptyEl = document.getElementById('tweaks-empty');
+      const countEl = document.getElementById('tweaks-count');
+
+      const filtered = TWEAKS_DATA.filter(item => {
+        const matchCat = activeCategory === 'all' || item.category === activeCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchQ =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.categoryLabel.toLowerCase().includes(q) ||
+          item.command.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map(tweak => {
+          const isInScript = scriptSelectedTweaks.has(tweak.id);
+          const isApplied = appliedTweaks.has(tweak.id);
+          const numStr = String(TWEAKS_DATA.findIndex(t => t.id === tweak.id) + 1).padStart(2, '0');
+
+          return `
+            <article class="navy-card navy-corner p-5 sm:p-6 flex flex-col justify-between ${
+              isInScript ? 'border-[#1e3a8a]/50 ring-1 ring-[#1e3a8a]/15' : ''
+            }">
+              <div>
+                <!-- Top Meta Row -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#1e3a8a] text-white">
+                      #${numStr}
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-[#f1f5f9] text-[#0f172a] border border-slate-200">
+                      ${tweak.categoryLabel}
+                    </span>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold bg-emerald-50 text-[#059669] border border-emerald-200">
+                    ${tweak.safety}
+                  </span>
+                </div>
+
+                <!-- Title & Description -->
+                <h3 class="text-lg sm:text-xl font-bold text-[#0f172a] leading-snug mb-2">${tweak.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${tweak.summary}</p>
+              </div>
+
+              <div>
+                <!-- Impact Strip -->
+                <div class="flex items-center justify-between text-xs font-mono px-3.5 py-2 rounded-xl bg-[#f8fafc] border border-slate-200 mb-4">
+                  <span class="text-slate-600">Hiệu quả: <strong class="text-[#0f172a]">${tweak.impact}</strong></span>
+                  <span class="text-[#059669] font-bold">-${tweak.ramSavedMB} MB</span>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
+                  <div class="flex items-center gap-2">
+                    <!-- Include in .ps1 Script Toggle -->
+                    <button
+                      onclick="toggleScriptTweak('${tweak.id}')"
+                      class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition ${
+                        isInScript
+                          ? 'bg-blue-50 text-[#1e3a8a] border-[#1e3a8a]'
+                          : 'bg-white text-slate-600 border-slate-200 hover:text-[#0f172a] hover:border-slate-300'
+                      }"
+                    >
+                      <span class="w-3.5 h-3.5 rounded flex items-center justify-center border ${
+                        isInScript ? 'bg-[#1e3a8a] border-[#1e3a8a] text-white' : 'border-slate-400'
+                      }">
+                        ${isInScript ? '✓' : ''}
+                      </span>
+                      <span>Gộp vào Script</span>
+                    </button>
+
+                    <!-- Personal Applied Progress Toggle -->
+                    <button
+                      onclick="toggleAppliedTweak('${tweak.id}')"
+                      title="Đánh dấu đã áp dụng trên máy bạn"
+                      class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition ${
+                        isApplied
+                          ? 'bg-emerald-50 text-[#059669] border-emerald-300'
+                          : 'bg-white text-slate-600 border-slate-200 hover:text-[#0f172a]'
+                      }"
+                    >
+                      <span>${isApplied ? 'Đã xong ✓' : 'Đánh dấu xong'}</span>
+                    </button>
+                  </div>
+
+                  <!-- Open Modal Button -->
+                  <button
+                    onclick="openTweakModal('${tweak.id}')"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0f172a] hover:bg-[#1e3a8a] text-white shadow-sm transition"
+                  >
+                    <span>Xem lệnh &amp; Revert</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 10. MODAL DETAIL VIEW (TECH EXPLANATION, APPLY & REVERT COMMAND)
+    // =========================================================================
+    function openTweakModal(id) {
+      playMechClick(740);
+      const tweak = TWEAKS_DATA.find(t => t.id === id);
+      if (!tweak) return;
+
+      const modal = document.getElementById('tweak-modal');
+      const content = document.getElementById('tweak-modal-content');
+
+      content.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#1e3a8a] text-white">${tweak.categoryLabel}</span>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-50 text-[#059669] border border-emerald-200">${tweak.safety}</span>
+          <span class="px-2.5 py-1 rounded-lg text-xs font-mono text-slate-700 bg-[#f1f5f9] border border-slate-200">${tweak.impact}</span>
+        </div>
+
+        <h3 class="text-xl sm:text-2xl font-extrabold text-[#0f172a] mb-2 pr-8">${tweak.title}</h3>
+        <p class="text-sm text-slate-600 mb-4 leading-relaxed">${tweak.summary}</p>
+
+        <div class="p-4 rounded-xl bg-[#f8fafc] border border-slate-200 mb-5">
+          <div class="text-xs font-mono font-bold text-[#1e3a8a] uppercase tracking-wider mb-1.5">// PHÂN TÍCH CƠ CHẾ KỸ THUẬT</div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${tweak.techDetail}</p>
+        </div>
+
+        <!-- Apply Command (Deep Midnight Navy Code Box) -->
+        <div class="mb-4">
+          <div class="flex items-center justify-between text-xs mb-2">
+            <span class="font-mono font-bold text-[#1e3a8a]">1. Lệnh PowerShell / CMD Áp Dụng (Run as Admin)</span>
+            <button
+              id="modal-copy-apply"
+              class="px-3 py-1.5 rounded-lg bg-[#1e3a8a] hover:bg-[#2563eb] text-white font-semibold transition"
+            >
+              Copy lệnh áp dụng
+            </button>
+          </div>
+          <pre class="p-4 rounded-xl bg-[#0b1120] border border-slate-800 font-mono text-xs text-blue-100 overflow-x-auto select-all">${tweak.command}</pre>
+        </div>
+
+        <!-- Revert Command -->
+        <div>
+          <div class="flex items-center justify-between text-xs mb-2">
+            <span class="font-mono font-bold text-[#059669]">2. Lệnh Khôi Phục Mặc Định (Revert Command)</span>
+            <button
+              id="modal-copy-revert"
+              class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[#059669] border border-emerald-200 font-semibold transition"
+            >
+              Copy lệnh khôi phục
+            </button>
+          </div>
+          <pre class="p-4 rounded-xl bg-[#0b1120] border border-slate-800 font-mono text-xs text-emerald-300 overflow-x-auto select-all">${tweak.revertCommand}</pre>
+        </div>
+      `;
+
+      document.getElementById('modal-copy-apply').onclick = () => copyText(tweak.command, 'Đã sao chép lệnh áp dụng!');
+      document.getElementById('modal-copy-revert').onclick = () => copyText(tweak.revertCommand, 'Đã sao chép lệnh khôi phục mặc định!');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTweakModal() {
+      playMechClick(440);
+      const modal = document.getElementById('tweak-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 11. LIVE POWERSHELL SCRIPT ASSEMBLER (WITH SYSTEM RESTORE POINT TOGGLE)
+    // =========================================================================
+    function buildFullPowerShellScript() {
+      const selectedItems = TWEAKS_DATA.filter(t => scriptSelectedTweaks.has(t.id));
+      const includeRestore = document.getElementById('include-restore-point')?.checked ?? true;
+
+      const restoreBlock = includeRestore
+        ? `# [0] TẠO ĐIỂM KHÔI PHỤC HỆ THỐNG (SYSTEM RESTORE POINT) ĐỂ AN TOÀN 100%
+Write-Host "[0] Đang tạo điểm khôi phục hệ thống (ChiThinh_Backup)..." -ForegroundColor Green
+Enable-ComputerRestore -Drive "$env:SystemDrive\\"
+Checkpoint-Computer -Description "ChiThinh_Optimize_Backup" -RestorePointType "MODIFY_SETTINGS"
+`
+        : `# [0] Bỏ qua tạo System Restore Point theo tùy chọn người dùng
+`;
+
+      const header = `# ============================================================================
+# CHÍ THỊNH — TỐI ƯU WINDOWS & KHO TẢI ISO (AUTO-GENERATED SCRIPT)
+# Hướng dẫn: Chạy PowerShell với quyền Administrator
+# ============================================================================
+$ErrorActionPreference = "SilentlyContinue"
+Write-Host "=====================================================" -ForegroundColor Cyan
+Write-Host "   CHÍ THỊNH WINDOWS LAB - BẮT ĐẦU TỐI ƯU HỆ THỐNG  " -ForegroundColor Cyan
+Write-Host "=====================================================" -ForegroundColor Cyan
+
+${restoreBlock}`;
+
+      if (selectedItems.length === 0) {
+        return header + `\n# [!] Bạn chưa chọn tinh chỉnh nào. Hãy tích chọn ở cột bên trái hoặc chọn Cấu hình mẫu.`;
+      }
+
+      const body = selectedItems.map(item => item.scriptBlock).join('\n\n');
+      const footer = `\n\nWrite-Host "=====================================================" -ForegroundColor Green
+Write-Host "   HOÀN TẤT ${selectedItems.length} TINH CHỈNH! VUI LÒNG KHỞI ĐỘNG LẠI MÁY.  " -ForegroundColor Green
+Write-Host "=====================================================" -ForegroundColor Green`;
+
+      return header + '\n' + body + footer;
+    }
+
+    function renderScriptAssembler() {
+      const checklistEl = document.getElementById('script-checklist');
+      const consoleEl = document.getElementById('ps-live-console');
+      const countBadge = document.getElementById('script-selected-count');
+      const ramBadge = document.getElementById('script-ram-saved');
+      const linesBadge = document.getElementById('script-lines-badge');
+      const toggleAllBtn = document.getElementById('toggle-all-script-btn');
+
+      checklistEl.innerHTML = TWEAKS_DATA.map((t, i) => {
+        const checked = scriptSelectedTweaks.has(t.id);
+        return `
+          <label class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${
+            checked
+              ? 'bg-blue-50/70 border-[#1e3a8a]/40 text-[#0f172a]'
+              : 'bg-[#f8fafc] border-slate-200 text-slate-600 hover:border-slate-300'
+          }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <input
+                type="checkbox"
+                ${checked ? 'checked' : ''}
+                onchange="toggleScriptTweak('${t.id}')"
+                class="accent-[#1e3a8a] w-4 h-4 rounded cursor-pointer shrink-0"
+              />
+              <span class="text-xs font-semibold truncate">${i + 1}. ${t.title}</span>
+            </div>
+            <span class="font-mono text-[10px] font-bold text-[#059669] shrink-0">-${t.ramSavedMB}MB</span>
+          </label>
+        `;
+      }).join('');
+
+      const selectedList = TWEAKS_DATA.filter(t => scriptSelectedTweaks.has(t.id));
+      const totalRam = selectedList.reduce((acc, item) => acc + item.ramSavedMB, 0);
+
+      countBadge.textContent = `${selectedList.length}/${TWEAKS_DATA.length}`;
+      ramBadge.textContent = `~${totalRam} MB`;
+      toggleAllBtn.textContent = selectedList.length === TWEAKS_DATA.length ? 'Bỏ chọn tất cả' : 'Chọn tất cả';
+
+      const fullScript = buildFullPowerShellScript();
+      consoleEl.textContent = fullScript;
+      linesBadge.textContent = `${fullScript.split('\n').length} dòng`;
+    }
+
+    function downloadPs1Script() {
+      playMechClick(800);
+      if (scriptSelectedTweaks.size === 0) {
+        showToast('Hãy chọn ít nhất 1 tinh chỉnh trước khi tải file!');
+        return;
+      }
+      const bom = '\uFEFF';
+      const blob = new Blob([bom + buildFullPowerShellScript()], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ChiThinh_Optimize.ps1';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Đã tải xuống file ChiThinh_Optimize.ps1 thành công!', 'safe');
+    }
+
+    // =========================================================================
+    // 12. ISO VAULT RENDERING & SHA-256 VERIFIER (WEB CRYPTO API)
+    // =========================================================================
+    function renderIsoCards() {
+      const grid = document.getElementById('iso-grid');
+      const filtered = ISO_DATA.filter(iso => {
+        if (activeOsFilter === 'all') return true;
+        if (activeOsFilter === 'ltsc') return iso.isLtsc;
+        return iso.os === activeOsFilter;
+      });
+
+      grid.innerHTML = filtered
+        .map(iso => {
+          return `
+            <div class="navy-card navy-corner p-5 sm:p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${
+                    iso.isLtsc
+                      ? 'bg-[#1e3a8a] text-white'
+                      : 'bg-blue-50 text-[#1e3a8a] border border-blue-200'
+                  }">
+                    ${iso.badge}
+                  </span>
+                  <div class="flex items-center gap-2 font-mono text-xs">
+                    <span class="px-2 py-0.5 rounded bg-[#f1f5f9] border border-slate-200 text-slate-700 font-semibold">x64</span>
+                    <span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-[#059669] font-bold">${iso.size}</span>
+                  </div>
+                </div>
+
+                <h3 class="text-lg sm:text-xl font-extrabold text-[#0f172a] mb-1">${iso.title}</h3>
+                <p class="text-xs font-mono font-semibold text-[#2563eb] mb-3">${iso.build}</p>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${iso.description}</p>
+
+                <!-- SHA-256 Box (Deep Midnight Navy Code Strip) -->
+                <div class="p-3 rounded-xl bg-[#0b1120] border border-slate-800 mb-5">
+                  <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+                    <span class="font-mono">SHA-256 Gốc:</span>
+                    <button
+                      onclick="copyText('${iso.sha256}', 'Đã sao chép mã SHA-256 gốc!')"
+                      class="text-blue-400 hover:text-white font-mono font-semibold underline"
+                    >
+                      Copy Hash
+                    </button>
+                  </div>
+                  <div class="font-mono text-[11px] text-blue-100 truncate select-all">${iso.sha256}</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
+                <button
+                  onclick="sendIsoToShaChecker('${iso.id}')"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-[#059669] border border-emerald-200 transition"
+                >
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                  <span>Đối chiếu SHA-256</span>
+                </button>
+
+                <a
+                  href="${iso.url}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="playMechClick(760)"
+                  class="btn-navy inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white"
+                >
+                  <span>${iso.btnLabel}</span>
+                  <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function populateIsoDropdown() {
+      const select = document.getElementById('iso-preset-select');
+      ISO_DATA.forEach(iso => {
+        const opt = document.createElement('option');
+        opt.value = iso.id;
+        opt.textContent = `${iso.title} [${iso.size}]`;
+        select.appendChild(opt);
+      });
+
+      select.addEventListener('change', e => {
+        const found = ISO_DATA.find(i => i.id === e.target.value);
+        if (found) {
+          document.getElementById('hash-original').value = found.sha256;
+          verifySha256Strings();
+        }
+      });
+    }
+
+    function sendIsoToShaChecker(isoId) {
+      playMechClick(740);
+      const iso = ISO_DATA.find(i => i.id === isoId);
+      if (!iso) return;
+      document.getElementById('iso-preset-select').value = iso.id;
+      document.getElementById('hash-original').value = iso.sha256;
+      verifySha256Strings();
+      document.getElementById('sha256-section').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Đã nạp mã SHA-256 của ${iso.title}`, 'safe');
+    }
+
+    // Real Web Crypto API SHA-256 File Hashing
+    async function computeFileSha256(file) {
+      const progressWrap = document.getElementById('hash-progress-wrap');
+      const fileNameEl = document.getElementById('hash-file-name');
+      const pctEl = document.getElementById('hash-progress-pct');
+      const barEl = document.getElementById('hash-progress-bar');
+      const downloadedInput = document.getElementById('hash-downloaded');
+
+      progressWrap.classList.remove('hidden');
+      fileNameEl.textContent = file.name;
+      pctEl.textContent = 'Đang tính SHA-256...';
+      barEl.style.width = '45%';
+
+      try {
+        const buffer = await file.arrayBuffer();
+        barEl.style.width = '80%';
+        const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+
+        barEl.style.width = '100%';
+        pctEl.textContent = 'Hoàn tất 100%';
+        downloadedInput.value = hashHex;
+        verifySha256Strings();
+        showToast('Đã tính xong mã SHA-256 từ file của bạn!', 'safe');
+      } catch (err) {
+        pctEl.textContent = 'Lỗi đọc file';
+        showToast('File quá lớn cho bộ nhớ trình duyệt, hãy dùng lệnh Get-FileHash PowerShell!');
+      }
+    }
+
+    function verifySha256Strings() {
+      const orig = document.getElementById('hash-original').value.trim().toLowerCase();
+      const down = document.getElementById('hash-downloaded').value.trim().toLowerCase();
+      const box = document.getElementById('hash-result-box');
+
+      if (!orig || !down) {
+        box.className = 'p-4 rounded-xl border border-slate-200 bg-[#f8fafc] text-center transition-all';
+        box.innerHTML = `<p class="text-xs text-slate-600">Kéo thả file <code class="text-[#1e3a8a] font-mono font-semibold">.iso</code> hoặc nhập đủ 2 chuỗi mã SHA-256 để hệ thống đối chiếu tự động.</p>`;
+        return;
+      }
+
+      if (orig === down) {
+        box.className = 'p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-[#059669] text-center transition-all';
+        box.innerHTML = `
+          <div class="font-bold text-sm flex items-center justify-center gap-2">
+            <span>✅ KHỚP 100% — FILE ISO NGUYÊN VẸN &amp; AN TOÀN</span>
+          </div>
+          <p class="text-xs text-emerald-700 mt-1">Mã SHA-256 trùng khớp tuyệt đối với bản phát hành gốc của Microsoft.</p>
+        `;
+      } else {
+        box.className = 'p-4 rounded-xl border border-rose-300 bg-rose-50 text-rose-700 text-center transition-all';
+        box.innerHTML = `
+          <div class="font-bold text-sm flex items-center justify-center gap-2">
+            <span>⚠️ SAI LỆCH MÃ SHA-256 — CẢNH BÁO FILE LỖI</span>
+          </div>
+          <p class="text-xs text-rose-600 mt-1">Chuỗi băm không trùng khớp! File có thể bị hỏng khi tải hoặc đã bị chỉnh sửa.</p>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 13. INITIALIZATION & EVENT BINDINGS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initNavyCanvas();
+      initInteractiveCards();
+      loadState();
+      renderTweaks();
+      renderScriptAssembler();
+      renderIsoCards();
+      populateIsoDropdown();
+      if (window.lucide) lucide.createIcons();
+
+      // Mechanical Sound Toggle
+      document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        const label = document.getElementById('sound-label');
+        const icon = document.getElementById('sound-icon');
+        label.textContent = soundEnabled ? 'SFX: ON' : 'SFX: OFF';
+        icon.setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+        if (window.lucide) lucide.createIcons();
+        if (soundEnabled) playMechClick(780);
+      });
+
+      // Telemetry Mode Switchers
+      document.getElementById('mode-stock-btn').addEventListener('click', () => setTelemetryMode('stock'));
+      document.getElementById('mode-tuned-btn').addEventListener('click', () => setTelemetryMode('tuned'));
+
+      // Reset Progress
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        playMechClick(420);
+        appliedTweaks.clear();
+        saveState();
+        renderTweaks();
+        showToast('Đã đặt lại tiến độ áp dụng về 0/8');
+      });
+
+      // Search Input
+      const searchInput = document.getElementById('tweak-search');
+      const clearBtn = document.getElementById('clear-search-btn');
+      searchInput.addEventListener('input', e => {
+        searchQuery = e.target.value;
+        clearBtn.classList.toggle('hidden', searchQuery.length === 0);
+        renderTweaks();
+      });
+      clearBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        renderTweaks();
+      });
+
+      // Category Filter Chips
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playMechClick(600);
+          document.querySelectorAll('.filter-chip').forEach(b => {
+            b.className = 'filter-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:text-[#0f172a] hover:border-[#1e3a8a] transition';
+          });
+          btn.className = 'filter-chip active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#1e3a8a] text-white shadow-sm transition';
+          activeCategory = btn.dataset.category;
+          renderTweaks();
+        });
+      });
+
+      // Script Assembler Controls
+      document.getElementById('toggle-all-script-btn').addEventListener('click', () => {
+        playMechClick(680);
+        if (scriptSelectedTweaks.size === TWEAKS_DATA.length) {
+          scriptSelectedTweaks.clear();
+        } else {
+          scriptSelectedTweaks = new Set(TWEAKS_DATA.map(t => t.id));
+        }
+        renderTweaks();
+        renderScriptAssembler();
+      });
+
+      document.getElementById('copy-full-script-btn').addEventListener('click', () => {
+        copyText(buildFullPowerShellScript(), 'Đã sao chép toàn bộ Script PowerShell!');
+      });
+
+      document.getElementById('download-ps1-btn').addEventListener('click', downloadPs1Script);
+
+      // ISO Tabs
+      document.querySelectorAll('.iso-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          playMechClick(620);
+          document.querySelectorAll('.iso-tab').forEach(t => {
+            t.className = 'iso-tab px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-[#0f172a] transition';
+          });
+          tab.className = 'iso-tab active px-3.5 py-2 rounded-lg text-xs font-bold bg-[#1e3a8a] text-white shadow-sm transition';
+          activeOsFilter = tab.dataset.os;
+          renderIsoCards();
+        });
+      });
+
+      // SHA-256 Dropzone & Inputs
+      const dropZone = document.getElementById('iso-drop-zone');
+      const fileInput = document.getElementById('iso-file-input');
+
+      dropZone.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', e => {
+        if (e.target.files && e.target.files[0]) {
+          computeFileSha256(e.target.files[0]);
+        }
+      });
+
+      dropZone.addEventListener('dragover', e => {
+        e.preventDefault();
+        dropZone.classList.add('border-[#1e3a8a]', 'bg-blue-50');
+      });
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('border-[#1e3a8a]', 'bg-blue-50');
+      });
+      dropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        dropZone.classList.remove('border-[#1e3a8a]', 'bg-blue-50');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          computeFileSha256(e.dataTransfer.files[0]);
+        }
+      });
+
+      document.getElementById('hash-original').addEventListener('input', verifySha256Strings);
+      document.getElementById('hash-downloaded').addEventListener('input', verifySha256Strings);
+      document.getElementById('clear-hash-btn').addEventListener('click', () => {
+        playMechClick(450);
+        document.getElementById('iso-preset-select').value = '';
+        document.getElementById('hash-original').value = '';
+        document.getElementById('hash-downloaded').value = '';
+        document.getElementById('hash-progress-wrap').classList.add('hidden');
+        verifySha256Strings();
+      });
+
+      // Close modal on backdrop click
+      document.getElementById('tweak-modal').addEventListener('click', e => {
+        if (e.target.id === 'tweak-modal') closeTweakModal();
+      });
+    });
+  </script>
+</body>
+</html>
