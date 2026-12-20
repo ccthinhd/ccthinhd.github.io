@@ -35,7 +35,7 @@ Website tương tác toàn diện từ **Cơ bản (Basic)** → **Trung cấp (
 
 ### 1: go to website: https://ccthinhd.github.io/
 
-### 2: Chạy qua Local Web Server
+### 2: Local Web Server
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\start-server.ps1 -Port 8090
 ```
