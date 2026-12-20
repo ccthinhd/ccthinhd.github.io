@@ -31,13 +31,12 @@ Website tương tác toàn diện từ **Cơ bản (Basic)** → **Trung cấp (
 
 ---
 
-## 🚀 Cách mở và sử dụng
+## 🚀 How to open
 
-### Cách 1: Mở trực tiếp không cần cài đặt
-Nhấp đúp vào file [`index.html`](./index.html) bằng Chrome, Edge hoặc Firefox.
+### 1: go to website: https://ccthinhd.github.io/
 
-### Cách 2: Chạy qua Local Web Server
+### 2: Chạy qua Local Web Server
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\start-server.ps1 -Port 8090
 ```
-Sau đó mở trình duyệt tại `http://localhost:8090`.
+Open on your browser `http://localhost:8090`.
