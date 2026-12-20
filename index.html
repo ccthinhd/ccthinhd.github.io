@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CTLAS — Minimalist bilingual (EN/VI) astrophysics encyclopedia covering the Universe, Planets, Speed of Light, Light-Years, Real NASA/JWST/EHT Observations, and Physics Simulations." />
+  <title>CTLAS — Universe, Planets, Speed of Light &amp; Space Simulations</title>
+  <link rel="preload" as="image" href="images/real/jwst-carina.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Minimalist Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" aria-label="CTLAS Home">
+        <span class="brand-title">CTLAS</span>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="brand-sub" data-i18n="brandSub">Astrophysics Archive</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="#cosmology-section" class="nav-link" data-i18n="navOverview">Cosmology</a>
+        <a href="#curriculum-section" class="nav-link" data-i18n="navCurriculum">Knowledge</a>
+        <a href="#solar-section" class="nav-link" data-i18n="navSolar">Solar System</a>
+        <a href="#lightspeed-section" class="nav-link" data-i18n="navLight">Speed of Light</a>
+        <a href="#lightyear-section" class="nav-link" data-i18n="navLightYear">Light-Years</a>
+        <a href="#imaging-section" class="nav-link" data-i18n="navGallery">Real vs. Simulated</a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="control-pill lang-toggle-btn"
+          id="btnLangToggle"
+          aria-label="Switch to Vietnamese"
+        >
+          <span id="langToggleText">EN / VI</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-pill theme-toggle-btn"
+          id="btnThemeToggle"
+          aria-label="Switch to Light Mode"
+        >
+          <span id="themeIcon" aria-hidden="true">◐</span>
+          <span id="themeLabel">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ================================================================== -->
+    <!-- HERO SECTION                                                       -->
+    <!-- ================================================================== -->
+    <section class="hero-section" id="top" aria-labelledby="heroHeading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-pill" data-i18n="heroEyebrow">
+            BASIC TO ADVANCED ASTROPHYSICS — BILINGUAL EN / VI
+          </span>
+          <h1 id="heroHeading" class="hero-heading" data-i18n-html="heroTitle">
+            The Universe, Planets &amp; Light
+          </h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            A structured reference from Big Bang cosmology and planetary orbital mechanics to the invariant speed of light c = 299,792,458 m/s, light-year distance scales, and empirical telescope observations (JWST, Hubble, EHT) contrasted with supercomputer physics simulations.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#curriculum-section" class="btn btn-primary" data-i18n="heroCtaExplore">
+              Explore Knowledge →
+            </a>
+            <a href="#solar-section" class="btn btn-secondary" data-i18n="heroCtaSim">
+              Interactive Simulations
+            </a>
+          </div>
+
+          <div class="hero-telemetry-grid">
+            <div class="telemetry-card">
+              <strong class="telemetry-val" data-i18n="statAgeVal">13.8 Gyr</strong>
+              <span class="telemetry-lbl" data-i18n="statAgeLbl">Age of the Universe (ΛCDM)</span>
+            </div>
+            <div class="telemetry-card">
+              <strong class="telemetry-val" data-i18n="statDiameterVal">93 Gly</strong>
+              <span class="telemetry-lbl" data-i18n="statDiameterLbl">Observable diameter</span>
+            </div>
+            <div class="telemetry-card">
+              <strong class="telemetry-val" data-i18n="statLightVal">299,792,458 m/s</strong>
+              <span class="telemetry-lbl" data-i18n="statLightLbl">Vacuum speed of light (c)</span>
+            </div>
+            <div class="telemetry-card">
+              <strong class="telemetry-val" data-i18n="statLyVal">9.461 × 10¹² km</strong>
+              <span class="telemetry-lbl" data-i18n="statLyLbl">One Julian light-year</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Frame -->
+        <div class="hero-showcase">
+          <figure class="hero-figure" id="heroShowcaseFigure">
+            <div class="hero-badge-bar">
+              <span class="img-mode-badge mode-real" id="heroModeBadge" data-i18n="heroVisualBadgeReal">
+                REAL OBSERVATION — JWST NIRCAM
+              </span>
+            </div>
+            <img
+              id="heroMainImg"
+              src="images/real/jwst-carina.jpg"
+              alt="Real JWST NIRCam infrared observation of the Cosmic Cliffs in the Carina Nebula"
+              width="1280"
+              height="738"
+              fetchpriority="high"
+              class="hero-main-img"
+            />
+            <figcaption class="hero-caption-bar">
+              <p id="heroCaptionText">
+                Carina Nebula (NGC 3324), 7,600 light-years away — infrared photons collected by JWST's 6.5-meter mirror.
+              </p>
+              <button type="button" class="btn btn-sm btn-outline" id="btnHeroSwapVisual" data-i18n="heroVisualToggleBtn">
+                Switch View
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 1: COSMOLOGY TIMELINE & ΛCDM COMPOSITION                   -->
+    <!-- ================================================================== -->
+    <section class="section-block" id="cosmology-section" aria-labelledby="timelineHeading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="timelineEyebrow">01 / COSMIC CHRONOLOGY</span>
+          <h2 id="timelineHeading" class="section-title" data-i18n="timelineTitle">Evolution of Spacetime &amp; The ΛCDM Model</h2>
+          <p class="section-subtitle" data-i18n="timelineDesc">
+            Select an epoch below to examine cosmic evolution from the quantum Planck scale (10⁻⁴³ s) to dark-energy-driven expansion.
+          </p>
+        </div>
+
+        <div class="timeline-shell">
+          <div class="timeline-rail" id="timelineRail" role="tablist" aria-label="Cosmic Epochs"></div>
+          <article class="timeline-detail-card" id="timelineDetailCard" aria-live="polite"></article>
+        </div>
+
+        <div class="composition-panel">
+          <h3 class="panel-heading" data-i18n="compTitle">
+            Mass–Energy Budget of the Universe (ESA Planck Data)
+          </h3>
+          <div class="comp-stacked-bar" role="img" aria-label="68.3% Dark Energy, 26.8% Dark Matter, 4.9% Ordinary Matter">
+            <div class="comp-seg seg-de" style="width: 68.3%"><span>68.3% Λ</span></div>
+            <div class="comp-seg seg-dm" style="width: 26.8%"><span>26.8% CDM</span></div>
+            <div class="comp-seg seg-bm" style="width: 4.9%"><span>4.9%</span></div>
+          </div>
+          <div class="comp-legend-grid">
+            <div class="comp-legend-item">
+              <span class="dot dot-de" aria-hidden="true"></span>
+              <div>
+                <strong>68.3%</strong> — <span data-i18n="compDarkEnergy">Dark Energy (Λ) — Accelerated expansion</span>
+              </div>
+            </div>
+            <div class="comp-legend-item">
+              <span class="dot dot-dm" aria-hidden="true"></span>
+              <div>
+                <strong>26.8%</strong> — <span data-i18n="compDarkMatter">Cold Dark Matter (CDM) — Galactic scaffolding</span>
+              </div>
+            </div>
+            <div class="comp-legend-item">
+              <span class="dot dot-bm" aria-hidden="true"></span>
+              <div>
+                <strong>4.9%</strong> — <span data-i18n="compBaryonic">Baryonic Matter — Stars, gas, planets, life</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 2: TIERED CURRICULUM (BASIC -> INTERMEDIATE -> ADVANCED)   -->
+    <!-- ================================================================== -->
+    <section class="section-block section-alt" id="curriculum-section" aria-labelledby="currHeading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="currEyebrow">02 / KNOWLEDGE ARCHIVE</span>
+          <h2 id="currHeading" class="section-title" data-i18n="currTitle">Basic → Intermediate → Advanced</h2>
+          <p class="section-subtitle" data-i18n="currDesc">
+            Filter by difficulty tier or subject to study systematically from foundational principles to relativistic equations.
+          </p>
+        </div>
+
+        <div class="curriculum-toolbar">
+          <div class="level-tabs" id="levelTabs" role="tablist" aria-label="Difficulty Levels">
+            <button type="button" class="level-tab active" data-level="all" data-i18n="levelAll">All (18)</button>
+            <button type="button" class="level-tab" data-level="basic" data-i18n="levelBasic">Basic</button>
+            <button type="button" class="level-tab" data-level="intermediate" data-i18n="levelIntermediate">Intermediate</button>
+            <button type="button" class="level-tab" data-level="advanced" data-i18n="levelAdvanced">Advanced</button>
+          </div>
+
+          <div class="search-and-topics">
+            <div class="search-field-wrap">
+              <label for="curriculumSearch" class="sr-only">Search astrophysics topics</label>
+              <input
+                type="search"
+                id="curriculumSearch"
+                class="search-input"
+                data-i18n-placeholder="searchPlaceholder"
+                placeholder="Search concepts, equations, planets (e.g., Lorentz, Roche, JWST, parsec)..."
+              />
+            </div>
+
+            <div class="topic-pills" id="topicPills" role="group" aria-label="Filter by subject">
+              <button type="button" class="topic-pill active" data-topic="all" data-i18n="topicAll">All Topics</button>
+              <button type="button" class="topic-pill" data-topic="universe" data-i18n="topicUniverse">Universe</button>
+              <button type="button" class="topic-pill" data-topic="planets" data-i18n="topicPlanets">Planets</button>
+              <button type="button" class="topic-pill" data-topic="lightspeed" data-i18n="topicLightspeed">Speed of Light</button>
+              <button type="button" class="topic-pill" data-topic="lightyear" data-i18n="topicLightyear">Light-Years</button>
+              <button type="button" class="topic-pill" data-topic="imaging" data-i18n="topicImaging">Imaging</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="curriculum-grid" id="curriculumGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 3: LIVE SOLAR SYSTEM ORRERY & PLANETARY ENCYCLOPEDIA       -->
+    <!-- ================================================================== -->
+    <section class="section-block" id="solar-section" aria-labelledby="solarHeading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="solarEyebrow">03 / PLANETARY MECHANICS</span>
+          <h2 id="solarHeading" class="section-title" data-i18n="solarTitle">Solar System Orrery &amp; Planetary Profiles</h2>
+          <p class="section-subtitle" data-i18n="solarDesc">
+            Observe Keplerian orbital dynamics in real time or select any celestial body to compare NASA spacecraft photography with interior structure models.
+          </p>
+        </div>
+
+        <div class="sim-card orrery-shell">
+          <div class="sim-controls-bar">
+            <button type="button" class="btn btn-sm btn-primary" id="btnOrreryPlayPause" data-i18n="orreryPlay">
+              Pause
+            </button>
+
+            <div class="inline-control">
+              <label for="orrerySpeedRange" data-i18n="orrerySpeed">Time Rate</label>
+              <input type="range" id="orrerySpeedRange" min="0.2" max="5" step="0.2" value="1.2" />
+              <output id="orrerySpeedVal" for="orrerySpeedRange">1.2×</output>
+            </div>
+
+            <label class="checkbox-pill">
+              <input type="checkbox" id="chkShowOrbits" checked />
+              <span data-i18n="orreryOrbits">Orbits</span>
+            </label>
+
+            <label class="checkbox-pill">
+              <input type="checkbox" id="chkShowLabels" checked />
+              <span data-i18n="orreryLabels">Labels</span>
+            </label>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas
+              id="solarOrreryCanvas"
+              width="1120"
+              height="460"
+              role="img"
+              aria-label="Interactive Solar System Keplerian Orbital Simulation"
+            ></canvas>
+          </div>
+
+          <p class="sim-hint" data-i18n="orreryHint">
+            Select any planet directly on the orbital plane or from the catalog below to inspect telemetry.
+          </p>
+        </div>
+
+        <div class="planet-controls-bar">
+          <div class="topic-pills" id="planetGroupPills">
+            <button type="button" class="topic-pill active" data-pgroup="all" data-i18n="planetFilterAll">All Bodies (11)</button>
+            <button type="button" class="topic-pill" data-pgroup="rocky" data-i18n="planetFilterRocky">Terrestrial</button>
+            <button type="button" class="topic-pill" data-pgroup="giant" data-i18n="planetFilterGiant">Gas &amp; Ice Giants</button>
+            <button type="button" class="topic-pill" data-pgroup="other" data-i18n="planetFilterOther">Star, Dwarf &amp; Exoplanet</button>
+          </div>
+
+          <div class="weight-calc-box">
+            <label for="earthWeightInput" data-i18n="weightCalcLabel">Reference Earth mass:</label>
+            <input type="number" id="earthWeightInput" min="1" max="500" value="60" class="num-input-sm" />
+            <span class="unit-badge">kg</span>
+          </div>
+        </div>
+
+        <div class="planets-grid" id="planetsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 4: SPEED OF LIGHT (c) & SPECIAL RELATIVITY LAB             -->
+    <!-- ================================================================== -->
+    <section class="section-block section-alt" id="lightspeed-section" aria-labelledby="lightHeading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="lightEyebrow">04 / INVARIANT CONSTANT c = 299,792,458 M/S</span>
+          <h2 id="lightHeading" class="section-title" data-i18n="lightTitle">Speed of Light &amp; Special Relativity</h2>
+          <p class="section-subtitle" data-i18n="lightDesc">
+            Measure real-time photon propagation across interplanetary distances and compute relativistic Lorentz time dilation and length contraction.
+          </p>
+        </div>
+
+        <div class="two-col-labs">
+          <!-- Left Lab: Photon Propagation -->
+          <div class="sim-card">
+            <h3 class="panel-heading" data-i18n="photonRaceTitle">Photon Propagation Simulator</h3>
+
+            <div class="lab-form-row">
+              <label for="photonRouteSelect" data-i18n="photonTargetLabel">Propagation path</label>
+              <select id="photonRouteSelect" class="select-input">
+                <option value="equator" data-i18n="targetEarthEq">7.5 Earth Equator Laps (300,000 km — 1.00 s)</option>
+                <option value="moon" selected data-i18n="targetEarthMoon">Earth → Moon (384,400 km — 1.28 s)</option>
+                <option value="sun" data-i18n="targetSunEarth">Sun → Earth (1 AU = 149.6M km — 8m 20s)</option>
+                <option value="mars" data-i18n="targetEarthMars">Earth → Mars (225M km mean — 12m 30s)</option>
+              </select>
+            </div>
+
+            <div class="photon-controls-row">
+              <div class="inline-control">
+                <label for="photonWarpSelect" data-i18n="photonWarpLabel">Rate</label>
+                <select id="photonWarpSelect" class="select-input-sm">
+                  <option value="1">1× (1:1)</option>
+                  <option value="10">10×</option>
+                  <option value="60">60×</option>
+                  <option value="120">120×</option>
+                </select>
+              </div>
+              <div class="btn-pair">
+                <button type="button" class="btn btn-sm btn-primary" id="btnFirePhoton" data-i18n="photonFireBtn">Emit Pulse</button>
+                <button type="button" class="btn btn-sm btn-outline" id="btnResetPhoton" data-i18n="photonResetBtn">Reset</button>
+              </div>
+            </div>
+
+            <canvas
+              id="photonRaceCanvas"
+              width="560"
+              height="240"
+              class="lab-canvas"
+              role="img"
+              aria-label="Photon travel time comparison simulation against Parker Solar Probe"
+            ></canvas>
+
+            <div class="photon-readout" id="photonReadout" aria-live="polite"></div>
+          </div>
+
+          <!-- Right Lab: Lorentz Factor -->
+          <div class="sim-card">
+            <h3 class="panel-heading" data-i18n="relativityLabTitle">Lorentz Factor (γ) &amp; Relativistic Kinematics</h3>
+            <p class="lab-note" data-i18n="relMissionDest">
+              Reference baseline: Earth → Proxima Centauri (4.246 light-years)
+            </p>
+
+            <div class="slider-block">
+              <div class="slider-header">
+                <label for="relVelocityRange" data-i18n="relVelocitySlider">Velocity (% of c)</label>
+                <strong class="highlight-mono" id="relVelocityDisplay">86.60% c</strong>
+              </div>
+              <input
+                type="range"
+                id="relVelocityRange"
+                min="1"
+                max="99.99"
+                step="0.01"
+                value="86.60"
+              />
+              <div class="quick-v-chips">
+                <button type="button" class="v-chip" data-v="10">0.10c</button>
+                <button type="button" class="v-chip" data-v="50">0.50c</button>
+                <button type="button" class="v-chip" data-v="86.60">0.866c (γ=2)</button>
+                <button type="button" class="v-chip" data-v="99.00">0.99c (γ=7.1)</button>
+                <button type="button" class="v-chip" data-v="99.50">0.995c (γ=10)</button>
+                <button type="button" class="v-chip" data-v="99.99">0.9999c (γ=70.7)</button>
+              </div>
+            </div>
+
+            <div class="relativity-metrics-grid">
+              <div class="rel-metric">
+                <span class="rel-lbl" data-i18n="relGammaLbl">Lorentz Factor (γ)</span>
+                <strong class="rel-val" id="relGammaOut">2.000×</strong>
+              </div>
+              <div class="rel-metric">
+                <span class="rel-lbl" data-i18n="relSpeedKmsLbl">Velocity</span>
+                <strong class="rel-val" id="relSpeedKmsOut">259,620 km/s</strong>
+              </div>
+              <div class="rel-metric">
+                <span class="rel-lbl" data-i18n="relEarthTimeLbl">Earth Frame Time (Δt)</span>
+                <strong class="rel-val" id="relEarthTimeOut">4.90 years</strong>
+              </div>
+              <div class="rel-metric">
+                <span class="rel-lbl" data-i18n="relShipTimeLbl">Ship Proper Time (Δτ)</span>
+                <strong class="rel-val" id="relShipTimeOut">2.45 years</strong>
+              </div>
+              <div class="rel-metric">
+                <span class="rel-lbl" data-i18n="relContractedLbl">Contracted Distance (L)</span>
+                <strong class="rel-val" id="relLengthOut">2.123 ly</strong>
+              </div>
+              <div class="rel-metric">
+                <span class="rel-lbl" data-i18n="relMassEnergyLbl">Kinetic Energy / kg</span>
+                <strong class="rel-val" id="relEnergyOut">8.99 × 10¹⁶ J</strong>
+              </div>
+            </div>
+
+            <div class="contraction-bars" aria-hidden="true">
+              <div class="c-bar-row">
+                <span>L₀ (Rest): 4.246 ly</span>
+                <div class="c-bar-track"><div class="c-bar-fill fill-rest" style="width: 100%"></div></div>
+              </div>
+              <div class="c-bar-row">
+                <span id="shipContractBarLabel">L (Ship): 2.123 ly</span>
+                <div class="c-bar-track"><div class="c-bar-fill fill-contracted" id="shipContractBarFill" style="width: 50%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 5: LIGHT-YEARS, PARSECS & COSMIC DISTANCE CONVERTER        -->
+    <!-- ================================================================== -->
+    <section class="section-block" id="lightyear-section" aria-labelledby="lyHeading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="lyEyebrow">05 / ASTRONOMICAL DISTANCE SCALES</span>
+          <h2 id="lyHeading" class="section-title" data-i18n="lyTitle">Light-Years, Parsecs &amp; Lookback Time</h2>
+          <p class="section-subtitle" data-i18n="lyDesc">
+            A light-year measures spatial distance (9.4607 × 10¹² km traversed by light in one Julian year of 365.25 days), not time. Because c is finite, observing distant objects reveals their ancient past.
+          </p>
+        </div>
+
+        <div class="sim-card ly-converter-shell">
+          <h3 class="panel-heading" data-i18n="lyCalcTitle">Distance Unit Converter &amp; Transit Duration</h3>
+
+          <div class="ly-inputs-grid">
+            <div class="form-group">
+              <label for="lyDistanceInput" data-i18n="lyInputLabel">Distance value</label>
+              <input type="number" id="lyDistanceInput" value="4.2465" min="0.00000001" step="any" class="num-input" />
+            </div>
+
+            <div class="form-group">
+              <label for="lyUnitSelect" data-i18n="lyUnitSelectLabel">Unit</label>
+              <select id="lyUnitSelect" class="select-input">
+                <option value="ly" selected data-i18n="unitLy">Light-years (ly)</option>
+                <option value="pc" data-i18n="unitPc">Parsecs (pc)</option>
+                <option value="au" data-i18n="unitAu">Astronomical Units (AU)</option>
+                <option value="lmin" data-i18n="unitLightMin">Light-minutes</option>
+                <option value="km" data-i18n="unitKm">Kilometers (km)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="lyPresetSelect" data-i18n="lyPresetsLabel">Reference landmark</label>
+              <select id="lyPresetSelect" class="select-input"></select>
+            </div>
+          </div>
+
+          <div class="ly-results-grid">
+            <div class="ly-res-box">
+              <span class="rel-lbl" data-i18n="resInLy">Light-Years (ly)</span>
+              <strong class="ly-val" id="outLy">4.2465 ly</strong>
+            </div>
+            <div class="ly-res-box">
+              <span class="rel-lbl" data-i18n="resInPc">Parsecs (pc)</span>
+              <strong class="ly-val" id="outPc">1.3020 pc</strong>
+            </div>
+            <div class="ly-res-box">
+              <span class="rel-lbl" data-i18n="resInAu">Astronomical Units (AU)</span>
+              <strong class="ly-val" id="outAu">268,553 AU</strong>
+            </div>
+            <div class="ly-res-box">
+              <span class="rel-lbl" data-i18n="resInKm">Kilometers (km)</span>
+              <strong class="ly-val" id="outKm">4.017 × 10¹³ km</strong>
+            </div>
+          </div>
+
+          <div class="travel-times-grid">
+            <div class="travel-card">
+              <span class="travel-lbl" data-i18n="travelByLight">Light Speed (1c) / Lookback</span>
+              <strong class="travel-val" id="travelLightOut">4.25 years</strong>
+            </div>
+            <div class="travel-card">
+              <span class="travel-lbl" data-i18n="travelByParker">Parker Solar Probe (192 km/s)</span>
+              <strong class="travel-val" id="travelParkerOut">6,633 years</strong>
+            </div>
+            <div class="travel-card">
+              <span class="travel-lbl" data-i18n="travelByVoyager">Voyager 1 (17 km/s)</span>
+              <strong class="travel-val" id="travelVoyagerOut">74,917 years</strong>
+            </div>
+            <div class="travel-card">
+              <span class="travel-lbl" data-i18n="travelByJet">Jetliner (900 km/h)</span>
+              <strong class="travel-val" id="travelJetOut">5.09 million yrs</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="ladder-wrap">
+          <h3 class="panel-heading" data-i18n="ladderTitle">The Cosmic Distance Ladder</h3>
+          <div class="ladder-grid" id="distanceLadderGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- SECTION 6: REAL OBSERVATIONS VS. SCIENTIFIC SIMULATIONS            -->
+    <!-- ================================================================== -->
+    <section class="section-block section-alt" id="imaging-section" aria-labelledby="imgHeading">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow" data-i18n="imgEyebrow">06 / EMPIRICAL DATA VS. NUMERICAL MODELS</span>
+          <h2 id="imgHeading" class="section-title" data-i18n="imgTitle">Real Observations &amp; Physics Simulations</h2>
+          <p class="section-subtitle" data-i18n="imgDesc">
+            Drag the divider to compare diffraction-limited telescope observations against general-relativistic ray-tracing and cosmological N-body models.
+          </p>
+        </div>
+
+        <div class="sim-card comparator-shell">
+          <div class="comp-pair-selector">
+            <label for="compPairSelect" data-i18n="compSelectPair">Comparison pair</label>
+            <select id="compPairSelect" class="select-input"></select>
+          </div>
+
+          <div class="split-compare-stage" id="splitCompareStage">
+            <img id="compSimImg" src="images/sim/sim-blackhole-grmhd.jpg" alt="Physics Simulation Render" class="split-img split-img-sim" width="960" height="540" />
+            <div class="split-real-clip" id="splitRealClip" style="width: 50%">
+              <img id="compRealImg" src="images/real/eht-m87-blackhole.jpg" alt="Real Telescope Observation" class="split-img split-img-real" width="960" height="540" />
+            </div>
+
+            <span class="split-corner-tag tag-left" data-i18n="sliderRealBadge">REAL OBSERVATION</span>
+            <span class="split-corner-tag tag-right" data-i18n="sliderSimBadge">PHYSICS SIMULATION</span>
+
+            <div class="split-divider-line" id="splitDividerLine" style="left: 50%" aria-hidden="true">
+              <span class="split-handle-knob">↔</span>
+            </div>
+
+            <label for="splitRangeInput" class="sr-only">Comparison split percentage</label>
+            <input
+              type="range"
+              id="splitRangeInput"
+              class="split-range-overlay"
+              min="2"
+              max="98"
+              value="50"
+              aria-label="Comparison slider"
+            />
+          </div>
+
+          <div class="comp-explanations-grid">
+            <div class="comp-explain-card">
+              <p id="compRealExplain"></p>
+            </div>
+            <div class="comp-explain-card">
+              <p id="compSimExplain"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kerr Black Hole Lensing Simulator -->
+        <div class="sim-card bh-live-lab">
+          <div class="bh-lab-grid">
+            <div class="bh-controls-col">
+              <h3 class="panel-heading" data-i18n="bhLabTitle">
+                Kerr Black Hole Lensing &amp; Accretion Simulator
+              </h3>
+              <p class="lab-note" data-i18n="bhLabDesc">
+                Adjust mass, dimensionless spin (a*), and inclination to inspect photon-ring curvature (r = 1.5 r_s) and relativistic Doppler beaming.
+              </p>
+
+              <div class="bh-sliders">
+                <div class="inline-slider-group">
+                  <div class="slider-header">
+                    <label for="bhMassRange" data-i18n="bhMassLbl">Mass</label>
+                    <strong id="bhMassVal">6.5 × 10⁹ M☉</strong>
+                  </div>
+                  <input type="range" id="bhMassRange" min="1" max="10" step="0.5" value="6.5" />
+                </div>
+
+                <div class="inline-slider-group">
+                  <div class="slider-header">
+                    <label for="bhSpinRange" data-i18n="bhSpinLbl">Kerr Spin (a*)</label>
+                    <strong id="bhSpinVal">0.90</strong>
+                  </div>
+                  <input type="range" id="bhSpinRange" min="0" max="0.99" step="0.01" value="0.90" />
+                </div>
+
+                <div class="inline-slider-group">
+                  <div class="slider-header">
+                    <label for="bhIncRange" data-i18n="bhIncLbl">Inclination</label>
+                    <strong id="bhIncVal">76°</strong>
+                  </div>
+                  <input type="range" id="bhIncRange" min="15" max="86" step="1" value="76" />
+                </div>
+
+                <div class="bh-toggles">
+                  <label class="checkbox-pill">
+                    <input type="checkbox" id="chkBhDoppler" checked />
+                    <span data-i18n="bhDopplerLbl">Doppler Beaming</span>
+                  </label>
+                  <label class="checkbox-pill">
+                    <input type="checkbox" id="chkBhLensing" checked />
+                    <span data-i18n="bhLensingLbl">Gravitational Lensing</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="bh-telemetry-strip" id="bhTelemetryStrip"></div>
+            </div>
+
+            <div class="bh-canvas-col">
+              <canvas
+                id="blackHoleSimCanvas"
+                width="540"
+                height="380"
+                class="bh-canvas"
+                role="img"
+                aria-label="Real-time interactive Kerr Black Hole gravitational lensing simulation"
+              ></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filterable Gallery -->
+        <div class="gallery-filter-bar" id="galleryFilterBar" role="tablist" aria-label="Filter gallery">
+          <button type="button" class="level-tab active" data-gfilter="all" data-i18n="galleryFilterAll">All (14)</button>
+          <button type="button" class="level-tab" data-gfilter="real" data-i18n="galleryFilterReal">Real Observations (8)</button>
+          <button type="button" class="level-tab" data-gfilter="simulated" data-i18n="galleryFilterSim">Simulations (6)</button>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-title">CTLAS</span>
+        <p class="footer-desc" data-i18n="footerDesc">
+          Minimalist bilingual (English &amp; Vietnamese) reference for Cosmology, Planetary Science, Speed of Light, Light-Years, Real Observations, and Astrophysics Simulations.
+        </p>
+        <p class="footer-credits" data-i18n="footerSourceNote">
+          Observation Credits: NASA / ESA / CSA STScI (JWST &amp; Hubble) · Event Horizon Telescope (EHT) · JPL-Caltech.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#cosmology-section" data-i18n="navOverview">Cosmology</a>
+        <a href="#curriculum-section" data-i18n="navCurriculum">Knowledge</a>
+        <a href="#solar-section" data-i18n="navSolar">Solar System</a>
+        <a href="#lightspeed-section" data-i18n="navLight">Speed of Light</a>
+        <a href="#lightyear-section" data-i18n="navLightYear">Light-Years</a>
+        <a href="#imaging-section" data-i18n="navGallery">Real vs. Simulated</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================== -->
+  <!-- PLANET & CELESTIAL BODY DEEP-DIVE MODAL                            -->
+  <!-- ================================================================== -->
+  <div
+    class="modal-backdrop hidden"
+    id="planetModalBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalPlanetTitle"
+  >
+    <div class="modal-dialog">
+      <button
+        type="button"
+        class="modal-close-btn"
+        id="btnClosePlanetModal"
+        data-i18n-aria="modalCloseAria"
+        aria-label="Close detail modal"
+      >
+        ✕
+      </button>
+
+      <div class="modal-body-grid">
+        <div class="modal-visual-col">
+          <div class="modal-view-tabs" role="tablist">
+            <button type="button" class="m-tab active" id="btnModalRealView" data-i18n="modalViewReal">
+              Spacecraft Observation
+            </button>
+            <button type="button" class="m-tab" id="btnModalSimView" data-i18n="modalViewSim">
+              Interior Structure
+            </button>
+          </div>
+
+          <div class="modal-photo-pane" id="modalRealPane">
+            <img id="modalPlanetImg" src="" alt="" class="modal-planet-img" width="600" height="600" />
+            <span class="modal-img-badge" id="modalImgBadge"></span>
+          </div>
+
+          <div class="modal-sim-pane hidden" id="modalSimPane">
+            <canvas id="planetCutawayCanvas" width="460" height="340" class="cutaway-canvas"></canvas>
+            <ul class="layers-legend" id="modalLayersLegend"></ul>
+          </div>
+        </div>
+
+        <div class="modal-info-col">
+          <span class="planet-type-chip" id="modalPlanetType"></span>
+          <h3 id="modalPlanetTitle" class="modal-planet-title"></h3>
+          <p id="modalPlanetTagline" class="modal-planet-tagline"></p>
+
+          <div class="telemetry-mini-grid" id="modalTelemetryGrid"></div>
+
+          <div class="atm-box">
+            <strong data-i18n="modalAtmTitle">Atmospheric / Plasma Composition</strong>
+            <p id="modalPlanetAtm"></p>
+          </div>
+
+          <div class="modal-depth-cards">
+            <div class="depth-box">
+              <h4 data-i18n="modalBasicTab">Foundational Overview</h4>
+              <p id="modalPlanetBasic"></p>
+            </div>
+            <div class="depth-box">
+              <h4 data-i18n="modalAdvTab">Advanced Planetary Physics</h4>
+              <p id="modalPlanetAdv"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js?v=3" defer></script>
+  <script src="simulations.js?v=3" defer></script>
+  <script src="app.js?v=3" defer></script>
+</body>
+</html>
